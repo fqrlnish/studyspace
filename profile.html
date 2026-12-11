@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | StudySpace</title>
+
+    <!-- Shared JavaScript: load theme early -->
+    <script src="js/script.js"></script>
+
+    <!-- Apply saved theme before displaying the page -->
+    <script>
+        (() => {
+            const user = getUser();
+
+            const themes = {
+                "#D40000": "#B80000",
+                "#2457C5": "#19449E",
+                "#7952B3": "#634096",
+                "#28754E": "#205F40"
+            };
+
+            const color = user?.accentColor || "#D40000";
+
+            const primary = Object.hasOwn(themes, color)
+                ? color
+                : "#D40000";
+
+            document.documentElement.style.setProperty(
+                "--primary", primary
+            );
+
+            document.documentElement.style.setProperty(
+                "--primary-hover", themes[primary]
+            );
+        })();
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+
+</head>
+
+<body class="profile-page">
+
+    <!-- SIDEBAR -->
+
+    <aside class="profile-sidebar" id="sidebar">
+
+        <a href="dashboard.html" class="sidebar-logo">
+            studyspace<span>.</span>
+        </a>
+
+        <p class="nav-label">WORKSPACE</p>
+
+        <nav class="profile-navigation">
+
+            <a href="dashboard.html">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </a>
+
+            <a href="profile.html"
+               class="active"
+               aria-current="page">
+                <i data-lucide="user-round"></i>
+                My Profile
+            </a>
+
+            <a href="academics.html">
+                <i data-lucide="graduation-cap"></i>
+                Academics
+            </a>
+
+            <a href="studyroom.html">
+                <i data-lucide="headphones"></i>
+                Study Room
+            </a>
+
+            <a href="planner.html">
+                <i data-lucide="calendar-days"></i>
+                Study Planner
+            </a>
+
+            <a href="progress.html">
+                <i data-lucide="chart-no-axes-combined"></i>
+                My Progress
+            </a>
+
+            <p class="nav-label preferences-label">PREFERENCES</p>
+
+            <a href="settings.html">
+                <i data-lucide="settings"></i>
+                Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-student">
+
+                <div class="small-avatar" id="sidebarAvatar">
+                    <img src="image/default-avatar.jpg"
+                         alt="Profile picture">
+                </div>
+
+                <div>
+                    <strong id="sidebarName">Student</strong>
+                    <small>Student workspace</small>
+                </div>
+
+            </div>
+
+            <button id="logoutButton" class="logout-button">
+                <i data-lucide="log-out"></i>
+                Sign out
+            </button>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="profile-main">
+
+        <header class="profile-header">
+
+            <div class="header-title">
+
+                <button id="menuButton"
+                        class="menu-button"
+                        aria-label="Open navigation"
+                        aria-expanded="false">
+
+                    <i data-lucide="menu"></i>
+
+                </button>
+
+                <div>
+                    <h1>My Profile</h1>
+                    <p>A little space that's entirely yours.</p>
+                </div>
+
+            </div>
+
+            <button class="edit-button" id="editProfileButton">
+                <i data-lucide="pencil"></i>
+                Edit profile
+            </button>
+
+        </header>
+
+
+        <!-- PROFILE HERO -->
+
+        <section class="profile-hero">
+
+            <!-- COVER PHOTO -->
+
+            <div class="profile-cover" id="profileCover">
+
+                <img id="coverImage"
+                     class="cover-image"
+                     src="image/default-cover.jpg"
+                     alt="Profile cover photo">
+
+                <label class="cover-upload">
+
+                    <i data-lucide="camera"></i>
+                    Change cover
+
+                    <input type="file"
+                           id="coverInput"
+                           accept="image/jpeg,image/png,image/webp"
+                           class="photo-input">
+
+                </label>
+
+            </div>
+
+
+            <!-- PROFILE INFORMATION -->
+
+            <div class="profile-details">
+
+                <div class="avatar-wrapper">
+
+                    <div class="profile-avatar"
+                         id="profileAvatar">
+
+                        <img src="image/default-avatar.jpg"
+                             alt="Profile picture">
+
+                    </div>
+
+                    <label class="avatar-upload"
+                           aria-label="Change profile picture">
+
+                        <i data-lucide="camera"></i>
+
+                        <input type="file"
+                               id="avatarInput"
+                               accept="image/jpeg,image/png,image/webp"
+                               class="photo-input">
+
+                    </label>
+
+                </div>
+
+                <h2 id="displayName">Student</h2>
+
+                <p id="displayUsername">@student</p>
+
+                <p class="profile-bio" id="displayBio">
+                    Your story starts here.
+                </p>
+
+                <div class="profile-meta">
+
+                    <span>
+                        <i data-lucide="graduation-cap"></i>
+
+                        <span id="displayCourse">
+                            Add your course
+                        </span>
+                    </span>
+
+                    <span>
+                        <i data-lucide="building-2"></i>
+
+                        <span id="displayUniversity">
+                            Add your university
+                        </span>
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROFILE STATISTICS -->
+
+        <section class="profile-stats">
+
+            <article class="profile-card">
+
+                <div class="card-icon">
+                    <i data-lucide="graduation-cap"></i>
+                </div>
+
+                <p>Current CGPA</p>
+
+                <h2 id="displayCGPA">—</h2>
+
+                <small>Your academic overview</small>
+
+            </article>
+
+            <article class="profile-card">
+
+                <div class="card-icon">
+                    <i data-lucide="target"></i>
+                </div>
+
+                <p>Daily focus goal</p>
+
+                <h2>
+                    <span id="displayGoal">120</span>
+                    <span class="stat-unit">min</span>
+                </h2>
+
+                <small>Your personal study target</small>
+
+            </article>
+
+            <article class="profile-card">
+
+                <div class="card-icon">
+                    <i data-lucide="calendar"></i>
+                </div>
+
+                <p>Member since</p>
+
+                <h2 class="member-date" id="memberSince">
+                    —
+                </h2>
+
+                <small>The beginning of your journey</small>
+
+            </article>
+
+        </section>
+
+
+        <!-- PERSONAL SPACE -->
+
+        <section class="personal-grid">
+
+            <!-- MUSIC CARD -->
+
+            <article class="profile-card">
+
+                <div class="section-heading">
+
+                    <div class="card-icon">
+                        <i data-lucide="music"></i>
+                    </div>
+
+                    <h2>My soundtrack</h2>
+
+                </div>
+
+                <p>Every study session deserves a soundtrack.</p>
+
+                <div class="music-preview">
+
+                    <i data-lucide="headphones"></i>
+
+                    <div>
+
+                        <strong id="musicTitle">
+                            Your favourite playlist
+                        </strong>
+
+                        <small id="musicDescription">
+                            Add a playlist in Edit profile.
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <a id="playlistLink"
+                   class="playlist-button hidden"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Open playlist
+
+                    <i data-lucide="external-link"></i>
+
+                </a>
+
+            </article>
+
+
+            <!-- THEME CARD -->
+
+            <article class="profile-card">
+
+                <div class="section-heading">
+
+                    <div class="card-icon">
+                        <i data-lucide="palette"></i>
+                    </div>
+
+                    <h2>My aesthetic</h2>
+
+                </div>
+
+                <p>Choose a colour that feels like you.</p>
+
+                <div class="theme-options">
+
+                    <button class="theme-swatch"
+                            data-color="#D40000"
+                            style="--swatch:#D40000"
+                            aria-label="Racing red">
+                    </button>
+
+                    <button class="theme-swatch"
+                            data-color="#2457C5"
+                            style="--swatch:#2457C5"
+                            aria-label="Ocean blue">
+                    </button>
+
+                    <button class="theme-swatch"
+                            data-color="#7952B3"
+                            style="--swatch:#7952B3"
+                            aria-label="Lavender">
+                    </button>
+
+                    <button class="theme-swatch"
+                            data-color="#28754E"
+                            style="--swatch:#28754E"
+                            aria-label="Forest green">
+                    </button>
+
+                </div>
+
+                <small id="themeName">Racing Red</small>
+
+            </article>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="profile-footer">
+
+            &copy; 2026 StudySpace.
+            Make room for your growth.
+
+        </footer>
+
+    </main>
+
+
+    <!-- EDIT PROFILE DIALOG -->
+
+    <dialog id="editProfileDialog" class="edit-dialog">
+
+        <div class="dialog-header">
+
+            <div>
+                <h2>Edit your profile.</h2>
+                <p>Make your workspace feel more like you.</p>
+            </div>
+
+            <button id="closeEdit"
+                    type="button"
+                    class="close-button"
+                    aria-label="Close">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <form id="editProfileForm">
+
+            <div class="edit-grid">
+
+                <div class="form-group">
+
+                    <label for="editName">Full name</label>
+
+                    <input id="editName"
+                           class="ss-input"
+                           required
+                           maxlength="60">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="editUsername">Username</label>
+
+                    <input id="editUsername"
+                           class="ss-input"
+                           maxlength="25"
+                           placeholder="yourusername">
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="editEmail">Email address</label>
+
+                <input id="editEmail"
+                       class="ss-input"
+                       type="email"
+                       readonly>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="editBio">About me</label>
+
+                <textarea id="editBio"
+                          class="ss-input"
+                          rows="3"
+                          maxlength="250"
+                          placeholder="Tell us a little about yourself."></textarea>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="editUniversity">University</label>
+
+                <input id="editUniversity"
+                       class="ss-input"
+                       maxlength="100"
+                       placeholder="Your university">
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="editCourse">Course</label>
+
+                <input id="editCourse"
+                       class="ss-input"
+                       maxlength="100"
+                       placeholder="Your programme">
+
+            </div>
+
+            <div class="edit-grid">
+
+                <div class="form-group">
+
+                    <label for="editCGPA">CGPA</label>
+
+                    <input id="editCGPA"
+                           class="ss-input"
+                           type="number"
+                           min="0"
+                           max="4"
+                           step="0.01"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="editGoal">
+                        Daily goal (minutes)
+                    </label>
+
+                    <input id="editGoal"
+                           class="ss-input"
+                           type="number"
+                           min="25"
+                           max="720"
+                           required>
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="editMusic">
+                    Favourite playlist name
+                </label>
+
+                <input id="editMusic"
+                       class="ss-input"
+                       maxlength="100"
+                       placeholder="Late night study">
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="editPlaylist">Playlist URL</label>
+
+                <input id="editPlaylist"
+                       class="ss-input"
+                       type="url"
+                       placeholder="https://open.spotify.com/...">
+
+            </div>
+
+
+            <!-- RESET PHOTOS -->
+
+            <div class="photo-settings">
+
+                <h3>Profile photos</h3>
+
+                <button type="button"
+                        id="resetAvatarButton"
+                        class="photo-reset-button">
+
+                    <i data-lucide="image-off"></i>
+                    Reset profile picture
+
+                </button>
+
+                <button type="button"
+                        id="resetCoverButton"
+                        class="photo-reset-button">
+
+                    <i data-lucide="image-off"></i>
+                    Reset cover photo
+
+                </button>
+
+            </div>
+
+            <p id="editMessage"
+               class="form-message"
+               role="status"></p>
+
+            <button type="submit" class="primary-button">
+
+                Save changes
+
+                <i data-lucide="check"></i>
+
+            </button>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- TOAST -->
+
+    <div id="profileToast"
+         class="profile-toast"
+         role="status"></div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script src="js/profile.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Track your academic growth, study habits and productivity with StudySpace.">
+
+    <title>My Progress | StudySpace</title>
+
+    <!-- Shared JavaScript: load theme early -->
+    <script src="js/script.js"></script>
+
+    <!-- Apply saved theme before displaying the page -->
+    <script>
+        (() => {
+            const user = getUser();
+
+            const themes = {
+                "#D40000": "#B80000",
+                "#2457C5": "#19449E",
+                "#7952B3": "#634096",
+                "#28754E": "#205F40"
+            };
+
+            const color = user?.accentColor || "#D40000";
+
+            const primary = Object.hasOwn(themes, color)
+                ? color
+                : "#D40000";
+
+            document.documentElement.style.setProperty(
+                "--primary", primary
+            );
+
+            document.documentElement.style.setProperty(
+                "--primary-hover", themes[primary]
+            );
+        })();
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/progress.css">
+
+</head>
+
+<body class="profile-page progress-page">
+
+    <!-- SIDEBAR -->
+
+    <aside class="profile-sidebar" id="sidebar">
+
+        <a href="dashboard.html" class="sidebar-logo">
+            studyspace<span>.</span>
+        </a>
+
+        <p class="nav-label">WORKSPACE</p>
+
+        <nav class="profile-navigation">
+
+            <a href="dashboard.html">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </a>
+
+            <a href="profile.html">
+                <i data-lucide="user-round"></i>
+                My Profile
+            </a>
+
+            <a href="academics.html">
+                <i data-lucide="graduation-cap"></i>
+                Academics
+            </a>
+
+            <a href="studyroom.html">
+                <i data-lucide="headphones"></i>
+                Study Room
+            </a>
+
+            <a href="planner.html">
+                <i data-lucide="calendar-days"></i>
+                Study Planner
+            </a>
+
+            <a href="progress.html" class="active" aria-current="page">
+                <i data-lucide="chart-no-axes-combined"></i>
+                My Progress
+            </a>
+
+            <p class="nav-label preferences-label">PREFERENCES</p>
+
+            <a href="settings.html">
+                <i data-lucide="settings"></i>
+                Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-student">
+
+                <div class="small-avatar" id="sidebarAvatar"></div>
+
+                <div>
+                    <strong id="sidebarName">Student</strong>
+                    <small>Student workspace</small>
+                </div>
+
+            </div>
+
+            <button id="logoutButton" class="logout-button">
+                <i data-lucide="log-out"></i>
+                Sign out
+            </button>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="profile-main progress-main">
+
+        <header class="profile-header">
+
+            <div class="header-title">
+
+                <button id="menuButton" class="menu-button"
+                        aria-label="Open navigation" aria-expanded="false">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+                    <h1>My Progress</h1>
+                    <p>Small steps. Real progress.</p>
+                </div>
+
+            </div>
+
+            <div class="progress-header-actions">
+
+                <button id="refreshProgress" class="progress-button">
+                    <i data-lucide="refresh-cw"></i>
+                    Refresh
+                </button>
+
+                <a href="profile.html" class="small-avatar"
+                   id="progressAvatar" aria-label="My Profile"></a>
+
+            </div>
+
+        </header>
+
+
+        <!-- HERO BANNER -->
+
+        <section class="progress-banner">
+
+            <div class="progress-banner-content">
+
+                <span class="progress-eyebrow">
+                    YOUR GROWTH JOURNEY
+                </span>
+
+                <h2 id="progressGreeting">
+                    Look how far you've come.
+                </h2>
+
+                <p>
+                    Every little effort adds up.
+                    Keep showing up for yourself.
+                </p>
+
+                <a href="studyroom.html" class="banner-link">
+                    Keep growing
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+
+            </div>
+
+            <i data-lucide="trending-up"
+               class="progress-banner-decoration"></i>
+
+        </section>
+
+
+        <!-- PERIOD FILTER -->
+
+        <section class="progress-period">
+
+            <div>
+                <h2>Your overview</h2>
+                <p id="periodDescription">Your activity this week</p>
+            </div>
+
+            <div class="period-buttons"
+                 role="group" aria-label="Study activity period">
+
+                <button data-period="week" class="active"
+                        aria-pressed="true">
+                    This week
+                </button>
+
+                <button data-period="month" aria-pressed="false">
+                    This month
+                </button>
+
+                <button data-period="all" aria-pressed="false">
+                    All time
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="progress-stats">
+
+            <article class="progress-card progress-stat">
+
+                <div class="progress-stat-icon">
+                    <i data-lucide="clock"></i>
+                </div>
+
+                <p>Study time</p>
+                <h2 id="totalStudyTime">0h</h2>
+                <small id="studyTimeDescription">Recorded focus time</small>
+
+            </article>
+
+            <article class="progress-card progress-stat">
+
+                <div class="progress-stat-icon">
+                    <i data-lucide="timer"></i>
+                </div>
+
+                <p>Focus sessions</p>
+                <h2 id="totalSessions">0</h2>
+                <small>Completed study sessions</small>
+
+            </article>
+
+            <article class="progress-card progress-stat">
+
+                <div class="progress-stat-icon">
+                    <i data-lucide="graduation-cap"></i>
+                </div>
+
+                <p>Current CGPA</p>
+                <h2 id="currentCGPA">—</h2>
+                <small>Overall academic result</small>
+
+            </article>
+
+            <article class="progress-card progress-stat">
+
+                <div class="progress-stat-icon">
+                    <i data-lucide="list-checks"></i>
+                </div>
+
+                <p>Task completion</p>
+                <h2 id="taskCompletion">0%</h2>
+                <small id="taskCompletionDescription">
+                    0 of 0 total tasks
+                </small>
+
+            </article>
+
+        </section>
+
+
+        <!-- STUDY ACTIVITY AND DAILY GOAL -->
+
+        <section class="progress-overview-grid">
+
+            <article class="progress-card">
+
+                <div class="progress-section-heading">
+
+                    <div>
+                        <h2>Study activity</h2>
+                        <p id="activityDescription">
+                            Your daily focus hours
+                        </p>
+                    </div>
+
+                    <i data-lucide="chart-column"
+                       class="progress-section-icon"></i>
+
+                </div>
+
+                <div class="progress-chart-container">
+                    <canvas id="activityChart"
+                            role="img"
+                            aria-label="Study hours over time"></canvas>
+                </div>
+
+                <div id="activityEmpty" class="progress-empty hidden">
+                    <i data-lucide="chart-column"></i>
+                    <h3>Your journey starts here.</h3>
+                    <p>Complete a focus session to see your study activity.</p>
+                </div>
+
+            </article>
+
+
+            <!-- DAILY STUDY GOAL -->
+
+            <article class="progress-card goal-card">
+
+                <div class="progress-section-heading">
+
+                    <div>
+                        <h2>Today's goal</h2>
+                        <p>A little progress every day.</p>
+                    </div>
+
+                    <i data-lucide="target"
+                       class="progress-section-icon"></i>
+
+                </div>
+
+                <div class="daily-goal-ring">
+
+                    <svg viewBox="0 0 160 160" aria-hidden="true">
+
+                        <circle class="goal-ring-track"
+                                cx="80" cy="80" r="67"></circle>
+
+                        <circle class="goal-ring-fill"
+                                id="dailyGoalRing"
+                                cx="80" cy="80" r="67"></circle>
+
+                    </svg>
+
+                    <div class="goal-ring-content">
+
+                        <strong id="dailyGoalPercentage">0%</strong>
+                        <span>Daily goal</span>
+
+                    </div>
+
+                </div>
+
+                <h3 id="dailyGoalTime">0m / 2h</h3>
+
+                <p id="dailyGoalMessage">
+                    Make some time for yourself today.
+                </p>
+
+                <a href="studyroom.html" class="progress-button">
+                    <i data-lucide="play"></i>
+                    Start studying
+                </a>
+
+            </article>
+
+        </section>
+
+
+        <!-- SUBJECT BREAKDOWN AND PRODUCTIVITY -->
+
+        <section class="progress-two-columns">
+
+            <article class="progress-card">
+
+                <div class="progress-section-heading">
+
+                    <div>
+                        <h2>Subject breakdown</h2>
+                        <p>Where your study time goes</p>
+                    </div>
+
+                    <i data-lucide="book-open"
+                       class="progress-section-icon"></i>
+
+                </div>
+
+                <div class="subject-chart-container">
+
+                    <canvas id="subjectChart"
+                            role="img"
+                            aria-label="Study time by subject"></canvas>
+
+                </div>
+
+                <div id="subjectLegend" class="subject-legend"></div>
+
+                <div id="subjectEmpty" class="progress-empty hidden">
+                    <i data-lucide="book-open"></i>
+                    <h3>Nothing recorded yet.</h3>
+                    <p>Your subject study time will appear here.</p>
+                </div>
+
+            </article>
+
+
+            <!-- PRODUCTIVITY INSIGHTS -->
+
+            <article class="progress-card">
+
+                <div class="progress-section-heading">
+
+                    <div>
+                        <h2>Your productivity</h2>
+                        <p>Get to know your study habits.</p>
+                    </div>
+
+                    <i data-lucide="activity"
+                       class="progress-section-icon"></i>
+
+                </div>
+
+                <div class="insight-row">
+
+                    <div class="insight-icon">
+                        <i data-lucide="calendar-check"></i>
+                    </div>
+
+                    <div>
+                        <p>Most productive day</p>
+                        <h3 id="productiveDay">—</h3>
+                        <small id="productiveDayTime">
+                            No study activity yet
+                        </small>
+                    </div>
+
+                </div>
+
+                <div class="insight-row">
+
+                    <div class="insight-icon">
+                        <i data-lucide="hourglass"></i>
+                    </div>
+
+                    <div>
+                        <p>Average focus session</p>
+                        <h3 id="averageSession">0m</h3>
+                        <small>Average completed session duration</small>
+                    </div>
+
+                </div>
+
+                <div class="insight-row">
+
+                    <div class="insight-icon">
+                        <i data-lucide="calendar-days"></i>
+                    </div>
+
+                    <div>
+                        <p>Active study days</p>
+                        <h3 id="activeDays">0 days</h3>
+                        <small>Days with recorded focus time</small>
+                    </div>
+
+                </div>
+
+                <div class="task-progress-section">
+
+                    <div class="task-progress-heading">
+                        <strong>Overall task completion</strong>
+                        <strong id="taskProgressPercentage">0%</strong>
+                    </div>
+
+                    <div class="task-progress-track">
+                        <div id="taskProgressFill"></div>
+                    </div>
+
+                    <p id="taskProgressText">
+                        0 of 0 tasks completed
+                    </p>
+
+                    <a href="planner.html" class="progress-text-link">
+                        Open Study Planner
+                        <i data-lucide="arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- ACADEMIC GROWTH -->
+
+        <section class="progress-card academic-growth-card">
+
+            <div class="progress-section-heading">
+
+                <div>
+                    <h2>Academic growth</h2>
+                    <p>Your GPA and cumulative CGPA across semesters</p>
+                </div>
+
+                <a href="academics.html" class="progress-outline-button">
+                    View academics
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+
+            </div>
+
+            <div class="academic-mini-stats">
+
+                <div>
+                    <span>Latest GPA</span>
+                    <strong id="latestGPA">—</strong>
+                </div>
+
+                <div>
+                    <span>Best recorded GPA</span>
+                    <strong id="bestGPA">—</strong>
+                </div>
+
+                <div>
+                    <span>Graded credit hours</span>
+                    <strong id="gradedCredits">0</strong>
+                </div>
+
+            </div>
+
+            <div class="academic-chart-container">
+
+                <canvas id="academicProgressChart"
+                        role="img"
+                        aria-label="Semester GPA and cumulative CGPA"></canvas>
+
+            </div>
+
+            <div id="academicEmpty" class="progress-empty hidden">
+
+                <i data-lucide="graduation-cap"></i>
+
+                <h3>Make room for academic growth.</h3>
+
+                <p>Add your semester results in Academics to get started.</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- STUDY SESSION HISTORY -->
+
+        <section class="progress-card session-history-card">
+
+            <div class="progress-section-heading">
+
+                <div>
+                    <h2>Study session history</h2>
+                    <p id="sessionCount">Your completed focus sessions</p>
+                </div>
+
+                <a href="studyroom.html" class="progress-button">
+                    <i data-lucide="plus"></i>
+                    New session
+                </a>
+
+            </div>
+
+            <div class="history-filters">
+
+                <div class="history-search">
+
+                    <i data-lucide="search"></i>
+
+                    <input type="search" id="sessionSearch"
+                           placeholder="Search subjects..."
+                           aria-label="Search study sessions">
+
+                </div>
+
+                <select id="sessionSort" class="ss-input"
+                        aria-label="Sort study sessions">
+
+                    <option value="newest">Newest first</option>
+                    <option value="oldest">Oldest first</option>
+                    <option value="longest">Longest session</option>
+
+                </select>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="progress-table">
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Subject</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Duration</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="sessionTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+            <div id="sessionEmpty" class="progress-empty">
+
+                <i data-lucide="timer"></i>
+
+                <h3 id="sessionEmptyTitle">Your story starts today.</h3>
+
+                <p id="sessionEmptyDescription">
+                    Your completed focus sessions will appear here.
+                </p>
+
+            </div>
+
+            <div class="history-footer">
+
+                <p id="sessionTableSummary">Showing 0 sessions</p>
+
+                <button id="loadMoreSessions"
+                        class="progress-outline-button hidden">
+                    Show more
+                    <i data-lucide="chevron-down"></i>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="profile-footer">
+            &copy; 2026 StudySpace. Make room for your growth.
+        </footer>
+
+    </main>
+
+
+    <!-- TOAST -->
+
+    <div id="progressToast" class="profile-toast" role="status"></div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+    <script src="js/progress.js"></script>
+
+</body>
+
+</html>

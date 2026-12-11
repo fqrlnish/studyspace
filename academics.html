@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Manage your subjects, grades and academic performance with StudySpace.">
+
+    <title>Academics | StudySpace</title>
+
+    <!-- Shared JavaScript: load theme early -->
+    <script src="js/script.js"></script>
+
+    <!-- Apply saved theme before displaying the page -->
+    <script>
+        (() => {
+            const user = getUser();
+
+            const themes = {
+                "#D40000": "#B80000",
+                "#2457C5": "#19449E",
+                "#7952B3": "#634096",
+                "#28754E": "#205F40"
+            };
+
+            const color = user?.accentColor || "#D40000";
+
+            const primary = Object.hasOwn(themes, color)
+                ? color
+                : "#D40000";
+
+            document.documentElement.style.setProperty(
+                "--primary", primary
+            );
+
+            document.documentElement.style.setProperty(
+                "--primary-hover", themes[primary]
+            );
+        })();
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/academics.css">
+
+</head>
+
+<body class="profile-page academics-page">
+
+    <!-- SIDEBAR -->
+
+    <aside class="profile-sidebar" id="sidebar">
+
+        <a href="dashboard.html" class="sidebar-logo">
+            studyspace<span>.</span>
+        </a>
+
+        <p class="nav-label">WORKSPACE</p>
+
+        <nav class="profile-navigation">
+
+            <a href="dashboard.html">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </a>
+
+            <a href="profile.html">
+                <i data-lucide="user-round"></i>
+                My Profile
+            </a>
+
+            <a href="academics.html"
+               class="active"
+               aria-current="page">
+                <i data-lucide="graduation-cap"></i>
+                Academics
+            </a>
+
+            <a href="studyroom.html">
+                <i data-lucide="headphones"></i>
+                Study Room
+            </a>
+
+            <a href="planner.html">
+                <i data-lucide="calendar-days"></i>
+                Study Planner
+            </a>
+
+            <a href="progress.html">
+                <i data-lucide="chart-no-axes-combined"></i>
+                My Progress
+            </a>
+
+            <p class="nav-label preferences-label">PREFERENCES</p>
+
+            <a href="settings.html">
+                <i data-lucide="settings"></i>
+                Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-student">
+
+                <div class="small-avatar"
+                     id="sidebarAvatar"></div>
+
+                <div>
+                    <strong id="sidebarName">Student</strong>
+                    <small>Student workspace</small>
+                </div>
+
+            </div>
+
+            <button id="logoutButton" class="logout-button">
+                <i data-lucide="log-out"></i>
+                Sign out
+            </button>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="profile-main academics-main">
+
+        <header class="profile-header">
+
+            <div class="header-title">
+
+                <button class="menu-button"
+                        id="menuButton"
+                        aria-label="Open navigation"
+                        aria-expanded="false">
+
+                    <i data-lucide="menu"></i>
+
+                </button>
+
+                <div>
+                    <h1>Academics</h1>
+                    <p>Stay on track of your academic journey.</p>
+                </div>
+
+            </div>
+
+            <div class="academic-header-actions">
+
+                <a href="profile.html"
+                   class="small-avatar"
+                   id="academicAvatar"
+                   aria-label="Open My Profile"></a>
+
+                <button class="edit-button" id="addSubjectButton">
+                    <i data-lucide="plus"></i>
+                    Add subject
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- ACADEMIC BANNER -->
+
+        <section class="academic-banner">
+
+            <div class="banner-content">
+
+                <span class="banner-label">
+                    YOUR ACADEMIC PROGRESS
+                </span>
+
+                <h2>Progress, not perfection<span>.</span></h2>
+
+                <p>
+                    Every subject is another step towards
+                    the future you're building.
+                </p>
+
+            </div>
+
+            <i data-lucide="graduation-cap"
+               class="banner-decoration"></i>
+
+        </section>
+
+
+        <!-- ACADEMIC STATISTICS -->
+
+        <section class="academic-stats">
+
+            <article class="academic-card stat-card">
+
+                <div class="academic-icon">
+                    <i data-lucide="graduation-cap"></i>
+                </div>
+
+                <p>Current CGPA</p>
+
+                <h2 id="cgpaValue">—</h2>
+
+                <small>Overall academic performance</small>
+
+            </article>
+
+            <article class="academic-card stat-card">
+
+                <div class="academic-icon">
+                    <i data-lucide="trending-up"></i>
+                </div>
+
+                <p>Semester GPA</p>
+
+                <h2 id="gpaValue">—</h2>
+
+                <small id="gpaDescription">
+                    Latest semester
+                </small>
+
+            </article>
+
+            <article class="academic-card stat-card">
+
+                <div class="academic-icon">
+                    <i data-lucide="book-open"></i>
+                </div>
+
+                <p>Total credit hours</p>
+
+                <h2 id="creditValue">0</h2>
+
+                <small>All recorded subjects</small>
+
+            </article>
+
+            <article class="academic-card stat-card">
+
+                <div class="academic-icon">
+                    <i data-lucide="library"></i>
+                </div>
+
+                <p>Total subjects</p>
+
+                <h2 id="subjectValue">0</h2>
+
+                <small>Across all semesters</small>
+
+            </article>
+
+        </section>
+<!-- SEMESTER HISTORY -->
+
+<section class="academic-card semester-history-card">
+
+    <div class="academic-section-heading">
+
+        <div>
+            <h2>Semester history</h2>
+            <p>Every semester tells a part of your story.</p>
+        </div>
+
+        <button class="edit-button" id="addSemesterButton">
+            <i data-lucide="plus"></i>
+            Add semester
+        </button>
+
+    </div>
+
+    <div id="semesterHistory"></div>
+
+</section>
+
+
+<!-- ACADEMIC GOALS -->
+
+    <section class="academic-goals">
+
+    <article class="academic-card">
+
+        <div class="academic-section-heading">
+            <div>
+                <h2>Target CGPA</h2>
+                <p>Let's work towards your academic goals.</p>
+            </div>
+
+            <i data-lucide="target"></i>
+        </div>
+
+        <h2 class="goal-value" id="targetCGPADisplay">3.75</h2>
+
+        <div class="goal-track">
+            <div id="targetProgress"></div>
+        </div>
+
+        <p id="targetDescription">
+            Set your academic target.
+        </p>
+
+        <div class="goal-input-row">
+
+            <input type="number"
+                   id="targetCGPA"
+                   class="ss-input"
+                   min="0.01"
+                   max="4"
+                   step="0.01"
+                   value="3.75">
+
+            <button class="edit-button" id="saveTargetButton">
+                Save
+            </button>
+
+        </div>
+
+    </article>
+
+
+    <article class="academic-card">
+
+        <div class="academic-section-heading">
+
+            <div>
+                <h2>GPA predictor</h2>
+                <p>Let's plan your next semester.</p>
+            </div>
+
+            <i data-lucide="calculator"></i>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="predictedGPA">Expected GPA</label>
+
+            <input type="number"
+                   id="predictedGPA"
+                   class="ss-input"
+                   min="0"
+                   max="4"
+                   step="0.01"
+                   value="4.00">
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="predictedCredits">Next semester credits</label>
+
+            <input type="number"
+                   id="predictedCredits"
+                   class="ss-input"
+                   min="1"
+                   max="40"
+                   value="18">
+
+        </div>
+
+        <div class="prediction-result">
+
+            <span>Estimated future CGPA</span>
+
+            <strong id="predictedCGPA">—</strong>
+
+        </div>
+
+    </article>
+
+    </section>
+
+        <!-- ACADEMIC PERFORMANCE -->
+
+        <section class="academic-overview">
+
+            <article class="academic-card performance-card">
+
+                <div class="academic-section-heading">
+
+                    <div>
+                        <h2>Academic performance</h2>
+                        <p>Your GPA across semesters.</p>
+                    </div>
+
+                    <div class="academic-icon">
+                        <i data-lucide="chart-column"></i>
+                    </div>
+
+                </div>
+
+                <div class="academic-chart-container">
+
+                    <canvas id="academicChart"></canvas>
+
+                    <div id="chartEmpty" class="academic-empty">
+
+                        <i data-lucide="chart-no-axes-combined"></i>
+
+                        <h3>Your journey starts here.</h3>
+
+                        <p>
+                            Add subjects with grades to see
+                            your academic performance.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- GRADE DISTRIBUTION -->
+
+            <article class="academic-card distribution-card">
+
+                <div class="academic-section-heading">
+
+                    <div>
+                        <h2>Grade breakdown</h2>
+                        <p>Your overall grade distribution.</p>
+                    </div>
+
+                </div>
+
+                <div class="grade-chart-container">
+
+                    <canvas id="gradeChart"></canvas>
+
+                    <div id="gradeEmpty" class="academic-empty">
+
+                        <i data-lucide="chart-pie"></i>
+
+                        <h3>No grades yet.</h3>
+
+                        <p>Your grades will appear here.</p>
+
+                    </div>
+
+                </div>
+
+                <div id="gradeLegend"
+                     class="grade-legend"></div>
+
+            </article>
+
+        </section>
+
+
+        <!-- SUBJECT DATA TABLE -->
+
+        <section class="academic-card subjects-card">
+
+            <div class="academic-section-heading">
+
+                <div>
+                    <h2>My subjects</h2>
+                    <p>Manage your courses and results.</p>
+                </div>
+
+                <span class="subject-count" id="subjectCount">
+                    0 subjects
+                </span>
+
+            </div>
+
+
+            <!-- FILTERS -->
+
+            <div class="subject-filters">
+
+                <div class="search-wrapper">
+
+                    <i data-lucide="search"></i>
+
+                    <input type="search"
+                           id="subjectSearch"
+                           class="ss-input"
+                           placeholder="Search subjects..."
+                           aria-label="Search subjects">
+
+                </div>
+
+                <select id="semesterFilter"
+                        class="ss-input semester-select"
+                        aria-label="Filter by semester">
+
+                    <option value="all">All semesters</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- TABLE -->
+
+            <div class="table-responsive">
+
+                <table class="academic-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Subject</th>
+                            <th>Semester</th>
+                            <th>Credits</th>
+                            <th>Grade</th>
+                            <th>Grade point</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="subjectTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- EMPTY STATE -->
+
+            <div class="academic-empty subject-empty"
+                 id="subjectEmpty">
+
+                <i data-lucide="book-open"></i>
+
+                <h3 id="emptyTitle">A fresh semester.</h3>
+
+                <p id="emptyDescription">
+                    Add your first subject to start tracking
+                    your academic journey.
+                </p>
+
+                <button class="edit-button"
+                        id="emptyAddButton">
+
+                    <i data-lucide="plus"></i>
+                    Add your first subject
+
+                </button>
+
+            </div>
+
+            <div class="table-footer">
+
+                <span id="tableSummary">
+                    Showing 0 subjects
+                </span>
+
+                <span>
+                    Grades use a configurable 4.00-scale model.
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- GPA EXPLANATION -->
+
+        <section class="academic-card calculation-card">
+
+            <div class="academic-icon">
+                <i data-lucide="calculator"></i>
+            </div>
+
+            <div>
+
+                <h3>How is your GPA calculated?</h3>
+
+                <p>
+                    Your GPA is calculated using the total
+                    weighted grade points divided by the
+                    total graded credit hours.
+                    Subjects without grades are excluded.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="profile-footer">
+
+            &copy; 2026 StudySpace.
+            Make room for your growth.
+
+        </footer>
+
+    </main>
+
+
+    <!-- ADD / EDIT SUBJECT DIALOG -->
+
+    <dialog id="subjectDialog" class="edit-dialog">
+
+        <div class="dialog-header">
+
+            <div>
+
+                <h2 id="dialogTitle">Add a subject.</h2>
+
+                <p>Build your personal academic record.</p>
+
+            </div>
+
+            <button class="close-button"
+                    id="closeSubjectDialog"
+                    type="button"
+                    aria-label="Close dialog">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <form id="subjectForm">
+
+            <input type="hidden" id="subjectId">
+
+            <div class="form-group">
+
+                <label for="subjectCode">Subject code</label>
+
+                <input type="text"
+                       id="subjectCode"
+                       class="ss-input"
+                       placeholder="e.g. IMS566"
+                       maxlength="20"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="subjectName">Subject name</label>
+
+                <input type="text"
+                       id="subjectName"
+                       class="ss-input"
+                       placeholder="e.g. Advanced Web Design"
+                       maxlength="120"
+                       required>
+
+            </div>
+
+            <div class="edit-grid">
+
+                <div class="form-group">
+
+                    <label for="subjectSemester">Semester</label>
+
+                    <input type="number"
+                           id="subjectSemester"
+                           class="ss-input"
+                           min="1"
+                           max="20"
+                           value="1"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="subjectCredits">
+                        Credit hours
+                    </label>
+
+                    <input type="number"
+                           id="subjectCredits"
+                           class="ss-input"
+                           min="1"
+                           max="20"
+                           value="3"
+                           required>
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="subjectGrade">Grade</label>
+
+                <select id="subjectGrade" class="ss-input">
+
+                    <option value="">Not graded yet</option>
+
+                </select>
+
+            </div>
+
+            <div class="grade-point-preview">
+
+                <span>Grade point</span>
+
+                <strong id="gradePointPreview">—</strong>
+
+            </div>
+
+            <p id="subjectMessage"
+               class="form-message"
+               role="status"></p>
+
+            <button type="submit" class="primary-button">
+
+                Save subject
+
+                <i data-lucide="check"></i>
+
+            </button>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- TOAST -->
+
+    <div id="academicToast"
+         class="profile-toast"
+         role="status"></div>
+
+
+    <!-- LIBRARIES -->
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+<!-- ADD / EDIT SEMESTER DIALOG -->
+
+<dialog id="semesterDialog" class="edit-dialog">
+
+    <div class="dialog-header">
+
+        <div>
+            <h2 id="semesterDialogTitle">Add semester.</h2>
+            <p>Let's record your previous academic results.</p>
+        </div>
+
+        <button type="button"
+                class="close-button"
+                id="closeSemesterDialog"
+                aria-label="Close dialog">
+
+            <i data-lucide="x"></i>
+
+        </button>
+
+    </div>
+
+    <form id="semesterForm">
+
+        <input type="hidden" id="semesterRecordId">
+
+        <div class="form-group">
+
+            <label for="semesterNumber">Semester number</label>
+
+            <input type="number"
+                   id="semesterNumber"
+                   class="ss-input"
+                   min="1"
+                   max="20"
+                   required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="academicSession">Academic session</label>
+
+            <input type="text"
+                   id="academicSession"
+                   class="ss-input"
+                   placeholder="e.g. 2025 / 2026"
+                   maxlength="40">
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="semesterStatus">Semester status</label>
+
+            <select id="semesterStatus" class="ss-input">
+
+                <option value="completed">Completed</option>
+                <option value="ongoing">Ongoing</option>
+
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="semesterEntryMode">Entry method</label>
+
+            <select id="semesterEntryMode" class="ss-input">
+
+                <option value="quick">Quick entry</option>
+                <option value="detailed">Detailed subject entry</option>
+
+            </select>
+
+        </div>
+
+        <div id="quickEntryFields">
+
+            <div class="form-group">
+
+                <label for="previousGPA">Semester GPA</label>
+
+                <input type="number"
+                       id="previousGPA"
+                       class="ss-input"
+                       min="0"
+                       max="4"
+                       step="0.01"
+                       placeholder="e.g. 3.75">
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="previousCGPA">
+                    Official CGPA (optional)
+                </label>
+
+                <input type="number"
+                       id="previousCGPA"
+                       class="ss-input"
+                       min="0"
+                       max="4"
+                       step="0.01"
+                       placeholder="e.g. 3.68">
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="semesterCredits">
+                    Graded credit hours
+                </label>
+
+                <input type="number"
+                       id="semesterCredits"
+                       class="ss-input"
+                       min="1"
+                       max="40"
+                       placeholder="e.g. 18">
+
+            </div>
+
+        </div>
+
+        <p id="detailedEntryNotice" class="hidden">
+            Your GPA will be calculated automatically from
+            the subjects recorded under this semester.
+        </p>
+
+        <p id="semesterMessage"
+           class="form-message"
+           role="status"></p>
+
+        <button type="submit" class="primary-button">
+
+            Save semester
+
+            <i data-lucide="check"></i>
+
+        </button>
+
+    </form>
+
+    </dialog>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/academics.js"></script>
+
+</body>
+
+</html>

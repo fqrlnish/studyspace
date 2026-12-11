@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | StudySpace</title>
+
+    <!-- Shared JavaScript: load theme early -->
+    <script src="js/script.js"></script>
+
+    <!-- Apply saved theme before displaying the page -->
+    <script>
+        (() => {
+            const user = getUser();
+
+            const themes = {
+                "#D40000": "#B80000",
+                "#2457C5": "#19449E",
+                "#7952B3": "#634096",
+                "#28754E": "#205F40"
+            };
+
+            const color = user?.accentColor || "#D40000";
+
+            const primary = Object.hasOwn(themes, color)
+                ? color
+                : "#D40000";
+
+            document.documentElement.style.setProperty(
+                "--primary", primary
+            );
+
+            document.documentElement.style.setProperty(
+                "--primary-hover", themes[primary]
+            );
+        })();
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+
+    <!-- Dashboard JavaScript -->
+    <script src="js/dashboard.js" defer></script>
+
+</head>
+
+<body class="dashboard-page">
+
+    <div class="app-layout">
+
+        <!-- MOBILE SIDEBAR OVERLAY -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+        <!-- =====================================
+             SIDEBAR
+        ====================================== -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <a href="dashboard.html" class="sidebar-logo">
+                studyspace<span>.</span>
+            </a>
+
+            <div class="sidebar-caption">
+                YOUR PERSONAL WORKSPACE
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Main navigation">
+
+                <div class="nav-label">WORKSPACE</div>
+
+                <a href="dashboard.html" class="nav-item active"
+                   aria-current="page">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="profile.html" class="nav-item">
+                    <i data-lucide="user-round"></i>
+                    <span>My Profile</span>
+                    </a>
+
+                <a href="academics.html" class="nav-item">
+                    <i data-lucide="graduation-cap"></i>
+                    <span>Academics</span>
+                </a>
+
+                <a href="studyroom.html" class="nav-item">
+                    <i data-lucide="timer"></i>
+                    <span>Study Room</span>
+                </a>
+
+                <a href="planner.html" class="nav-item">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Study Planner</span>
+                </a>
+
+                <a href="progress.html" class="nav-item">
+                    <i data-lucide="chart-no-axes-combined"></i>
+                    <span>My Progress</span>
+                </a>
+
+                <div class="nav-label account-label">
+                    PREFERENCES
+                </div>
+
+                <a href="settings.html" class="nav-item">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+
+            </nav>
+
+
+            <!-- SIDEBAR PROFILE -->
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-user">
+
+                    <div class="user-avatar" id="sidebarAvatar">
+                        S
+                    </div>
+
+                    <div class="sidebar-user-info">
+
+                        <strong id="sidebarName">Student</strong>
+
+                        <span>Personal workspace</span>
+
+                    </div>
+
+                </div>
+
+                <button type="button" class="logout-button"
+                        id="logoutButton">
+
+                    <i data-lucide="log-out"></i>
+                    <span>Sign out</span>
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================
+             MAIN CONTENT
+        ====================================== -->
+
+        <main class="main-content">
+
+
+            <!-- TOP HEADER -->
+
+            <header class="dashboard-header">
+
+                <div class="header-left">
+
+                    <button type="button" class="menu-button"
+                            id="menuButton"
+                            aria-label="Toggle navigation"
+                            aria-controls="sidebar"
+                            aria-expanded="false">
+
+                        <i data-lucide="menu"></i>
+
+                    </button>
+
+                    <div>
+
+                        <div class="breadcrumb-label">
+                            WORKSPACE / OVERVIEW
+                        </div>
+
+                        <h1>Dashboard</h1>
+
+                    </div>
+
+                </div>
+
+                <div class="header-right">
+
+                    <div class="header-date">
+
+                        <i data-lucide="calendar-days"></i>
+
+                        <span id="currentDate"></span>
+
+                    </div>
+
+                    <button type="button" class="header-avatar"
+                            id="profileButton"
+                            aria-label="Open profile">
+                        S
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- WELCOME BANNER -->
+
+            <section class="welcome-banner">
+
+                <div class="welcome-content">
+
+                    <span class="welcome-tag">
+                        <span class="status-dot"></span>
+                        YOUR SPACE. YOUR PACE.
+                    </span>
+
+                    <h2 id="welcomeGreeting">
+                        Welcome back, Student.
+                    </h2>
+
+                    <p>
+                        Small steps today. Bigger things tomorrow.
+                        Make today count.
+                    </p>
+
+                    <button type="button" class="focus-button"
+                            id="quickFocusButton">
+
+                        <i data-lucide="play"></i>
+
+                        Start studying
+
+                        <i data-lucide="arrow-up-right"></i>
+
+                    </button>
+
+                </div>
+
+                <div class="banner-decoration" aria-hidden="true">
+
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <div class="orbit orbit-three"></div>
+
+                    <div class="banner-symbol">S.</div>
+
+                </div>
+
+            </section>
+
+
+            <!-- OVERVIEW STATISTICS -->
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Your overview</h2>
+                    <p>A little progress every day.</p>
+                </div>
+
+                <button type="button" class="text-button"
+                        id="customizeButton">
+
+                    <i data-lucide="sliders-horizontal"></i>
+
+                    Customize my space
+
+                </button>
+
+            </div>
+
+
+            <section class="stats-grid">
+
+                <!-- CGPA -->
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span>Current CGPA</span>
+
+                        <div class="stat-icon">
+                            <i data-lucide="graduation-cap"></i>
+                        </div>
+
+                    </div>
+
+                    <h3 id="cgpaValue">0.00</h3>
+
+                    <p>Your academic performances</p>
+
+                </article>
+
+
+                <!-- STUDY HOURS -->
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span>Study this week</span>
+
+                        <div class="stat-icon">
+                            <i data-lucide="clock"></i>
+                        </div>
+
+                    </div>
+
+                    <h3 id="studyHoursValue">0h</h3>
+
+                    <p>Time invested in yourself</p>
+
+                </article>
+
+
+                <!-- TASKS -->
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span>Pending tasks</span>
+
+                        <div class="stat-icon">
+                            <i data-lucide="list-todo"></i>
+                        </div>
+
+                    </div>
+
+                    <h3 id="pendingTasksValue">0</h3>
+
+                    <p>Things left to accomplish</p>
+
+                </article>
+
+
+                <!-- DAILY GOAL -->
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span>Daily focus goal</span>
+
+                        <div class="stat-icon">
+                            <i data-lucide="target"></i>
+                        </div>
+
+                    </div>
+
+                    <h3 id="goalPercentage">0%</h3>
+
+                    <div class="goal-track"
+                         role="progressbar"
+                         id="goalTrack"
+                         aria-label="Daily focus goal"
+                         aria-valuemin="0"
+                         aria-valuemax="100"
+                         aria-valuenow="0">
+
+                        <div class="goal-fill" id="goalFill"></div>
+
+                    </div>
+
+                    <p id="goalDescription">0 / 120 minutes</p>
+
+                </article>
+
+            </section>
+
+
+            <!-- =====================================
+                 STUDY ACTIVITY AND FOCUS TIMER
+            ====================================== -->
+
+            <section class="dashboard-grid">
+
+
+                <!-- STUDY ACTIVITY CHART -->
+
+                <article class="ss-card activity-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h2>Study activity</h2>
+
+                            <p>Track your focus throughout the week.</p>
+
+                        </div>
+
+                        <span class="period-label">
+                            This week
+                        </span>
+
+                    </div>
+
+                    <div class="chart-container">
+
+                        <canvas id="studyChart"
+                                role="img"
+                                aria-label="Daily study hours for the current week">
+                        </canvas>
+
+                        <p id="chartFallback" class="hidden">
+                            Chart unavailable. Check your internet connection.
+                        </p>
+
+                    </div>
+
+                    <div class="chart-footer">
+
+                        <span>
+                            <span class="chart-dot"></span>
+                            Study hours
+                        </span>
+
+                        <strong id="weeklyTotal">0 hours this week</strong>
+
+                    </div>
+
+                </article>
+
+
+                <!-- FOCUS TIMER -->
+
+                <article class="focus-card" id="focusCard">
+
+                    <div class="focus-card-header">
+
+                        <div class="focus-icon">
+                            <i data-lucide="timer"></i>
+                        </div>
+
+                        <span>QUICK FOCUS</span>
+
+                    </div>
+
+                    <h2>Time to focus.</h2>
+
+                    <p>One session at a time.</p>
+
+                    <div class="timer-ring">
+
+                        <svg viewBox="0 0 160 160" aria-hidden="true">
+
+                            <circle class="timer-background"
+                                    cx="80" cy="80" r="70">
+                            </circle>
+
+                            <circle class="timer-progress"
+                                    id="timerProgress"
+                                    cx="80" cy="80" r="70">
+                            </circle>
+
+                        </svg>
+
+                        <div class="timer-content">
+
+                            <strong id="timerDisplay">25:00</strong>
+
+                            <span id="timerStatus">READY TO FOCUS</span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="timer-controls">
+
+                        <button type="button" id="timerStart"
+                                class="timer-start">
+
+                            <i data-lucide="play"></i>
+
+                            <span id="timerButtonText">Start</span>
+
+                        </button>
+
+                        <button type="button" id="timerReset"
+                                class="timer-reset"
+                                aria-label="Reset timer">
+
+                            <i data-lucide="rotate-ccw"></i>
+
+                        </button>
+
+                    </div>
+
+                    <p class="focus-note">
+                        25-minute focus session
+                    </p>
+
+                </article>
+
+            </section>
+
+
+            <!-- =====================================
+                 TASKS AND MUSIC
+            ====================================== -->
+
+            <section class="dashboard-grid lower-grid">
+
+
+                <!-- UPCOMING TASKS -->
+
+                <article class="ss-card tasks-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h2>Upcoming tasks</h2>
+
+                            <p>Stay on top of your priorities.</p>
+
+                        </div>
+
+                        <button type="button" class="text-button"
+                                id="addTaskButton">
+
+                            <i data-lucide="plus"></i>
+                            Add task
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- QUICK ADD TASK FORM -->
+
+                    <form id="quickTaskForm" class="quick-task-form hidden">
+
+                        <label for="taskTitle">Task name</label>
+
+                        <input type="text"
+                               class="ss-input"
+                               id="taskTitle"
+                               placeholder="e.g. Finish web design assignment"
+                               maxlength="100"
+                               required>
+
+                        <label for="taskDeadline">Deadline</label>
+
+                        <input type="date"
+                               class="ss-input"
+                               id="taskDeadline"
+                               required>
+
+                        <div class="task-form-actions">
+
+                            <button type="submit" class="primary-button">
+                                Save task
+                            </button>
+
+                            <button type="button" class="secondary-button"
+                                    id="cancelTaskButton">
+                                Cancel
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <div id="taskList"></div>
+
+                    <a href="planner.html" class="view-all-link" data-future>
+
+                        View study planner
+
+                        <i data-lucide="arrow-right"></i>
+
+                    </a>
+
+                </article>
+
+
+                <!-- MUSIC WIDGET -->
+
+                <article class="ss-card music-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h2>Your soundtrack</h2>
+
+                            <p>Set the mood for your workspace.</p>
+
+                        </div>
+
+                        <i data-lucide="headphones"></i>
+
+                    </div>
+
+                    <div class="music-cover">
+
+                        <div class="record-art">
+
+                            <div class="record-centre"></div>
+
+                        </div>
+
+                        <span>STUDYSPACE FM</span>
+
+                    </div>
+
+                    <div class="music-information">
+
+                        <h3>Focus mode</h3>
+
+                        <p>Find your rhythm.</p>
+
+                    </div>
+
+                    <a href="https://open.spotify.com/search/lofi%20study"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="music-button">
+
+                        <i data-lucide="music-2"></i>
+
+                        Explore study music
+
+                        <i data-lucide="external-link"></i>
+
+                    </a>
+
+                </article>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer class="dashboard-footer">
+
+                <span>© 2026 StudySpace.</span>
+
+                <span>Make room for your growth.</span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- CUSTOMISATION DIALOG -->
+
+    <dialog id="customizeDialog" class="customize-dialog">
+
+        <div class="dialog-heading">
+
+            <div>
+
+                <h2>Make it yours.</h2>
+
+                <p>Personalise your StudySpace dashboard.</p>
+
+            </div>
+
+            <button type="button" id="closeCustomize"
+                    class="icon-button"
+                    aria-label="Close customisation">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <h3>Accent colour</h3>
+
+        <div class="theme-options">
+
+            <button type="button" class="theme-swatch"
+                    data-color="#D40000"
+                    style="--swatch: #D40000"
+                    aria-label="Racing red">
+            </button>
+
+            <button type="button" class="theme-swatch"
+                    data-color="#2457C5"
+                    style="--swatch: #2457C5"
+                    aria-label="Ocean blue">
+            </button>
+
+            <button type="button" class="theme-swatch"
+                    data-color="#7952B3"
+                    style="--swatch: #7952B3"
+                    aria-label="Lavender">
+            </button>
+
+            <button type="button" class="theme-swatch"
+                    data-color="#28754E"
+                    style="--swatch: #28754E"
+                    aria-label="Forest green">
+            </button>
+
+        </div>
+
+        <form id="goalForm">
+
+            <label for="dailyGoalInput">
+                Daily study goal (minutes)
+            </label>
+
+            <input type="number"
+                   id="dailyGoalInput"
+                   class="ss-input"
+                   min="25"
+                   max="720"
+                   required>
+
+            <button type="submit" class="primary-button">
+                Save preferences
+            </button>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- STATUS NOTIFICATION -->
+
+    <div id="dashboardToast" class="dashboard-toast"
+         role="status">
+    </div>
+
+</body>
+</html>

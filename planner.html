@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Organise your academic deadlines, assignments and personal tasks with StudySpace.">
+
+    <title>Study Planner | StudySpace</title>
+
+    <!-- Shared JavaScript: load theme early -->
+    <script src="js/script.js"></script>
+
+    <!-- Apply saved theme before displaying the page -->
+    <script>
+        (() => {
+            const user = getUser();
+
+            const themes = {
+                "#D40000": "#B80000",
+                "#2457C5": "#19449E",
+                "#7952B3": "#634096",
+                "#28754E": "#205F40"
+            };
+
+            const color = user?.accentColor || "#D40000";
+
+            const primary = Object.hasOwn(themes, color)
+                ? color
+                : "#D40000";
+
+            document.documentElement.style.setProperty(
+                "--primary", primary
+            );
+
+            document.documentElement.style.setProperty(
+                "--primary-hover", themes[primary]
+            );
+        })();
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/planner.css">
+
+</head>
+
+<body class="profile-page planner-page">
+
+    <!-- SIDEBAR -->
+
+    <aside class="profile-sidebar" id="sidebar">
+
+        <a href="dashboard.html" class="sidebar-logo">
+            studyspace<span>.</span>
+        </a>
+
+        <p class="nav-label">WORKSPACE</p>
+
+        <nav class="profile-navigation">
+
+            <a href="dashboard.html">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </a>
+
+            <a href="profile.html">
+                <i data-lucide="user-round"></i>
+                My Profile
+            </a>
+
+            <a href="academics.html">
+                <i data-lucide="graduation-cap"></i>
+                Academics
+            </a>
+
+            <a href="studyroom.html">
+                <i data-lucide="headphones"></i>
+                Study Room
+            </a>
+
+            <a href="planner.html" class="active" aria-current="page">
+                <i data-lucide="calendar-days"></i>
+                Study Planner
+            </a>
+
+            <a href="progress.html">
+                <i data-lucide="chart-no-axes-combined"></i>
+                My Progress
+            </a>
+
+            <p class="nav-label preferences-label">PREFERENCES</p>
+
+            <a href="settings.html">
+                <i data-lucide="settings"></i>
+                Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-student">
+
+                <div class="small-avatar" id="sidebarAvatar"></div>
+
+                <div>
+                    <strong id="sidebarName">Student</strong>
+                    <small>Student workspace</small>
+                </div>
+
+            </div>
+
+            <button id="logoutButton" class="logout-button">
+                <i data-lucide="log-out"></i>
+                Sign out
+            </button>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="profile-main planner-main">
+
+        <header class="profile-header">
+
+            <div class="header-title">
+
+                <button id="menuButton" class="menu-button"
+                        aria-label="Open navigation" aria-expanded="false">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+                    <h1>Study Planner</h1>
+                    <p>Plan with purpose. Progress at your pace.</p>
+                </div>
+
+            </div>
+
+            <div class="planner-header-actions">
+
+                <button id="addTaskButton" class="planner-primary">
+                    <i data-lucide="plus"></i>
+                    New task
+                </button>
+
+                <a href="profile.html" id="plannerAvatar"
+                   class="small-avatar" aria-label="My Profile"></a>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME BANNER -->
+
+        <section class="planner-banner">
+
+            <div>
+
+                <span class="planner-eyebrow">
+                    A LITTLE PLANNING GOES A LONG WAY
+                </span>
+
+                <h2 id="plannerGreeting">Make today count.</h2>
+
+                <p>
+                    Big goals start with small, intentional steps.
+                </p>
+
+            </div>
+
+            <i data-lucide="calendar-check" class="banner-decoration"></i>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="planner-stats">
+
+            <article class="planner-card planner-stat">
+
+                <div class="planner-stat-icon">
+                    <i data-lucide="clipboard-list"></i>
+                </div>
+
+                <p>Total tasks</p>
+                <h2 id="totalTasks">0</h2>
+                <small>Everything on your list</small>
+
+            </article>
+
+            <article class="planner-card planner-stat">
+
+                <div class="planner-stat-icon completed-icon">
+                    <i data-lucide="circle-check"></i>
+                </div>
+
+                <p>Completed</p>
+                <h2 id="completedTasks">0</h2>
+                <small>One step closer</small>
+
+            </article>
+
+            <article class="planner-card planner-stat">
+
+                <div class="planner-stat-icon">
+                    <i data-lucide="calendar-clock"></i>
+                </div>
+
+                <p>Upcoming</p>
+                <h2 id="upcomingTasks">0</h2>
+                <small>Today and the next 7 days</small>
+
+            </article>
+
+            <article class="planner-card planner-stat">
+
+                <div class="planner-stat-icon overdue-icon">
+                    <i data-lucide="clock-alert"></i>
+                </div>
+
+                <p>Overdue</p>
+                <h2 id="overdueTasks">0</h2>
+                <small>Needs your attention</small>
+
+            </article>
+
+        </section>
+
+
+        <!-- CALENDAR AND DAILY AGENDA -->
+
+        <section class="planner-workspace">
+
+            <article class="planner-card calendar-card">
+
+                <div class="planner-section-heading">
+
+                    <div>
+                        <h2 id="calendarMonth">December 2026</h2>
+                        <p>Your academic calendar</p>
+                    </div>
+
+                    <div class="calendar-controls">
+
+                        <button id="previousMonth" class="planner-icon-button"
+                                aria-label="Previous month">
+                            <i data-lucide="chevron-left"></i>
+                        </button>
+
+                        <button id="todayButton" class="today-button">
+                            Today
+                        </button>
+
+                        <button id="nextMonth" class="planner-icon-button"
+                                aria-label="Next month">
+                            <i data-lucide="chevron-right"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="calendar-weekdays">
+
+                    <span>Mon</span>
+                    <span>Tue</span>
+                    <span>Wed</span>
+                    <span>Thu</span>
+                    <span>Fri</span>
+                    <span>Sat</span>
+                    <span>Sun</span>
+
+                </div>
+
+                <div id="calendarGrid" class="calendar-grid"></div>
+
+                <div class="calendar-legend">
+
+                    <span>
+                        <i class="calendar-dot assignment-dot"></i>
+                        Assignment
+                    </span>
+
+                    <span>
+                        <i class="calendar-dot exam-dot"></i>
+                        Exam
+                    </span>
+
+                    <span>
+                        <i class="calendar-dot revision-dot"></i>
+                        Revision
+                    </span>
+
+                    <span>
+                        <i class="calendar-dot personal-dot"></i>
+                        Other
+                    </span>
+
+                </div>
+
+            </article>
+
+
+            <!-- DAILY AGENDA -->
+
+            <article class="planner-card agenda-card">
+
+                <div class="planner-section-heading">
+
+                    <div>
+                        <h2>Daily agenda</h2>
+                        <p id="selectedDateLabel">Today</p>
+                    </div>
+
+                    <button id="addDailyTask" class="planner-icon-button"
+                            aria-label="Add task for selected date">
+                        <i data-lucide="plus"></i>
+                    </button>
+
+                </div>
+
+                <div id="dailyAgenda" class="agenda-list"></div>
+
+                <div id="agendaEmpty" class="planner-empty">
+
+                    <i data-lucide="calendar-check"></i>
+
+                    <h3>A little room to breathe.</h3>
+
+                    <p>No tasks scheduled for this day.</p>
+
+                    <button id="emptyAgendaAdd" class="planner-text-button">
+                        Add a task
+                    </button>
+
+                </div>
+
+                <div class="agenda-progress">
+
+                    <div class="progress-heading">
+                        <strong>Daily completion</strong>
+                        <strong id="dailyPercentage">0%</strong>
+                    </div>
+
+                    <div class="planner-progress-track">
+                        <div id="dailyProgressFill"></div>
+                    </div>
+
+                    <p id="dailyProgressText">0 of 0 tasks completed</p>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- UPCOMING DEADLINES AND NOTES -->
+
+        <section class="planner-secondary-grid">
+
+            <article class="planner-card">
+
+                <div class="planner-section-heading">
+
+                    <div>
+                        <h2>Coming up next</h2>
+                        <p>Stay ahead of your deadlines.</p>
+                    </div>
+
+                    <i data-lucide="calendar-clock" class="section-icon"></i>
+
+                </div>
+
+                <div id="upcomingList"></div>
+
+                <div id="upcomingEmpty" class="planner-empty">
+                    <i data-lucide="coffee"></i>
+                    <h3>You're all caught up.</h3>
+                    <p>No pending future deadlines.</p>
+                </div>
+
+            </article>
+
+
+            <!-- PERSONAL NOTES -->
+
+            <article class="planner-card notes-card">
+
+                <div class="planner-section-heading">
+
+                    <div>
+                        <h2>A little note to myself.</h2>
+                        <p>Clear your mind. Write it down.</p>
+                    </div>
+
+                    <i data-lucide="notebook-pen" class="section-icon"></i>
+
+                </div>
+
+                <label for="personalNotes" class="visually-hidden">
+                    Personal notes
+                </label>
+
+                <textarea id="personalNotes"
+                          placeholder="Ideas, reminders, things to remember..."
+                          maxlength="5000"></textarea>
+
+                <div class="notes-footer">
+
+                    <small id="notesStatus" role="status">
+                        Your private workspace notes
+                    </small>
+
+                    <button id="saveNotes" class="planner-primary">
+                        <i data-lucide="save"></i>
+                        Save note
+                    </button>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- ALL TASKS -->
+
+        <section class="planner-card all-tasks-card">
+
+            <div class="planner-section-heading">
+
+                <div>
+                    <h2>All tasks</h2>
+                    <p id="taskCountLabel">0 tasks in your planner</p>
+                </div>
+
+                <button id="addTableTask" class="planner-primary">
+                    <i data-lucide="plus"></i>
+                    Add task
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTERS -->
+
+            <div class="planner-filters">
+
+                <div class="planner-search">
+
+                    <i data-lucide="search"></i>
+
+                    <input id="taskSearch" type="search"
+                           placeholder="Search tasks..."
+                           aria-label="Search tasks">
+
+                </div>
+
+                <select id="statusFilter" class="ss-input"
+                        aria-label="Filter by status">
+
+                    <option value="all">All statuses</option>
+                    <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
+                    <option value="overdue">Overdue</option>
+
+                </select>
+
+                <select id="priorityFilter" class="ss-input"
+                        aria-label="Filter by priority">
+
+                    <option value="all">All priorities</option>
+                    <option value="high">High priority</option>
+                    <option value="medium">Medium priority</option>
+                    <option value="low">Low priority</option>
+
+                </select>
+
+                <select id="categoryFilter" class="ss-input"
+                        aria-label="Filter by category">
+
+                    <option value="all">All categories</option>
+                    <option value="assignment">Assignment</option>
+                    <option value="exam">Exam</option>
+                    <option value="revision">Revision</option>
+                    <option value="project">Project</option>
+                    <option value="personal">Personal</option>
+                    <option value="other">Other</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- TASK TABLE -->
+
+            <div class="table-responsive">
+
+                <table class="planner-table">
+
+                    <thead>
+
+                        <tr>
+                            <th scope="col">Done</th>
+                            <th scope="col">Task</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Deadline</th>
+                            <th scope="col">Priority</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="taskTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+            <div id="taskTableEmpty" class="planner-empty">
+
+                <i data-lucide="clipboard-list"></i>
+
+                <h3 id="tableEmptyTitle">Your planner is empty.</h3>
+
+                <p id="tableEmptyDescription">
+                    Add your first task and start planning.
+                </p>
+
+            </div>
+
+            <p id="tableSummary" class="table-summary">
+                Showing 0 tasks
+            </p>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="profile-footer">
+            &copy; 2026 StudySpace. Make room for your growth.
+        </footer>
+
+    </main>
+
+
+    <!-- ADD / EDIT TASK DIALOG -->
+
+    <dialog id="taskDialog" class="edit-dialog">
+
+        <div class="dialog-header">
+
+            <div>
+                <h2 id="taskDialogTitle">Plan something great.</h2>
+                <p>Make a little room for your goals.</p>
+            </div>
+
+            <button type="button" id="closeTaskDialog"
+                    class="close-button" aria-label="Close dialog">
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+        <form id="plannerTaskForm">
+
+            <input type="hidden" id="taskId">
+
+            <div class="form-group">
+
+                <label for="taskTitle">Task name</label>
+
+                <input type="text" id="taskTitle" class="ss-input"
+                       placeholder="e.g. Complete IMS566 website"
+                       maxlength="120" required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="taskSubject">Subject</label>
+
+                <select id="taskSubject" class="ss-input">
+                    <option value="General">General</option>
+                </select>
+
+            </div>
+
+            <div class="planner-form-grid">
+
+                <div class="form-group">
+
+                    <label for="taskCategory">Category</label>
+
+                    <select id="taskCategory" class="ss-input">
+
+                        <option value="assignment">Assignment</option>
+                        <option value="exam">Exam</option>
+                        <option value="revision">Revision</option>
+                        <option value="project">Project</option>
+                        <option value="personal">Personal</option>
+                        <option value="other">Other</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="taskPriority">Priority</label>
+
+                    <select id="taskPriority" class="ss-input">
+
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="planner-form-grid">
+
+                <div class="form-group">
+
+                    <label for="taskDeadline">Deadline</label>
+
+                    <input type="date" id="taskDeadline"
+                           class="ss-input" required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="taskTime">Time (optional)</label>
+
+                    <input type="time" id="taskTime" class="ss-input">
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="taskDescription">Notes (optional)</label>
+
+                <textarea id="taskDescription" class="ss-input"
+                          rows="4" maxlength="1000"
+                          placeholder="Additional details, reminders or requirements..."></textarea>
+
+            </div>
+
+            <p id="taskMessage" class="form-message" role="status"></p>
+
+            <button type="submit" class="primary-button">
+
+                <span id="saveTaskText">Create task</span>
+
+                <i data-lucide="check"></i>
+
+            </button>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- NOTIFICATIONS -->
+
+    <div id="plannerToast" class="profile-toast" role="status"></div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script src="js/planner.js"></script>
+
+</body>
+
+</html>

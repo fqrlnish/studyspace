@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Your personal focus space with Pomodoro timers, Spotify playlists and study tracking.">
+
+    <title>Study Room | StudySpace</title>
+
+    <!-- Shared JavaScript: load theme early -->
+    <script src="js/script.js"></script>
+
+    <!-- Apply saved theme before displaying the page -->
+    <script>
+        (() => {
+            const user = getUser();
+
+            const themes = {
+                "#D40000": "#B80000",
+                "#2457C5": "#19449E",
+                "#7952B3": "#634096",
+                "#28754E": "#205F40"
+            };
+
+            const color = user?.accentColor || "#D40000";
+
+            const primary = Object.hasOwn(themes, color)
+                ? color
+                : "#D40000";
+
+            document.documentElement.style.setProperty(
+                "--primary", primary
+            );
+
+            document.documentElement.style.setProperty(
+                "--primary-hover", themes[primary]
+            );
+        })();
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/studyroom.css">
+
+</head>
+
+<body class="profile-page study-room-page">
+
+    <!-- SIDEBAR -->
+
+    <aside class="profile-sidebar" id="sidebar">
+
+        <a href="dashboard.html" class="sidebar-logo">
+            studyspace<span>.</span>
+        </a>
+
+        <p class="nav-label">WORKSPACE</p>
+
+        <nav class="profile-navigation">
+
+            <a href="dashboard.html">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </a>
+
+            <a href="profile.html">
+                <i data-lucide="user-round"></i>
+                My Profile
+            </a>
+
+            <a href="academics.html">
+                <i data-lucide="graduation-cap"></i>
+                Academics
+            </a>
+
+            <a href="studyroom.html"
+               class="active"
+               aria-current="page">
+
+                <i data-lucide="headphones"></i>
+                Study Room
+
+            </a>
+
+            <a href="planner.html">
+                <i data-lucide="calendar-days"></i>
+                Study Planner
+            </a>
+
+            <a href="progress.html">
+                <i data-lucide="chart-no-axes-combined"></i>
+                My Progress
+            </a>
+
+            <p class="nav-label preferences-label">PREFERENCES</p>
+
+            <a href="settings.html">
+                <i data-lucide="settings"></i>
+                Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-student">
+
+                <div class="small-avatar"
+                     id="sidebarAvatar"></div>
+
+                <div>
+                    <strong id="sidebarName">Student</strong>
+                    <small>Student workspace</small>
+                </div>
+
+            </div>
+
+            <button id="logoutButton" class="logout-button">
+                <i data-lucide="log-out"></i>
+                Sign out
+            </button>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="profile-main study-main">
+
+        <header class="profile-header">
+
+            <div class="header-title">
+
+                <button id="menuButton"
+                        class="menu-button"
+                        aria-label="Open navigation"
+                        aria-expanded="false">
+
+                    <i data-lucide="menu"></i>
+
+                </button>
+
+                <div>
+
+                    <h1>Study Room</h1>
+
+                    <p>Less distraction. More intention.</p>
+
+                </div>
+
+            </div>
+
+            <div class="study-header-actions">
+
+                <button class="study-outline-button"
+                        id="timerSettingsButton">
+
+                    <i data-lucide="settings-2"></i>
+                    Timer settings
+
+                </button>
+
+                <a href="profile.html"
+                   class="small-avatar"
+                   id="studyAvatar"
+                   aria-label="My Profile"></a>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME BANNER -->
+
+        <section class="study-banner">
+
+            <div>
+
+                <span class="study-eyebrow">
+                    YOUR PERSONAL FOCUS SPACE
+                </span>
+
+                <h2 id="studyGreeting">
+                    Ready to lock in?
+                </h2>
+
+                <p>
+                    Find your rhythm, play your favourite music
+                    and make today count.
+                </p>
+
+            </div>
+
+            <i data-lucide="headphones"
+               class="study-banner-icon"></i>
+
+        </section>
+
+
+        <!-- TIMER AND SPOTIFY -->
+
+        <section class="study-workspace">
+
+
+            <!-- POMODORO TIMER -->
+
+            <article class="timer-card" id="focusPanel">
+
+                <div class="timer-heading">
+
+                    <div>
+
+                        <span class="study-eyebrow">
+                            THE FOCUS CLUB
+                        </span>
+
+                        <h2>Make time for yourself.</h2>
+
+                    </div>
+
+                    <button id="focusModeButton"
+                            class="timer-icon-button"
+                            aria-label="Toggle distraction-free mode"
+                            title="Distraction-free mode">
+
+                        <i data-lucide="maximize"></i>
+
+                    </button>
+
+                </div>
+
+
+                <!-- TIMER MODES -->
+
+                <div class="timer-modes">
+
+                    <button class="timer-mode active"
+                            data-mode="focus"
+                            aria-pressed="true">
+
+                        Focus
+
+                    </button>
+
+                    <button class="timer-mode"
+                            data-mode="short"
+                            aria-pressed="false">
+
+                        Short break
+
+                    </button>
+
+                    <button class="timer-mode"
+                            data-mode="long"
+                            aria-pressed="false">
+
+                        Long break
+
+                    </button>
+
+                </div>
+
+
+                <!-- SUBJECT -->
+
+                <div class="timer-subject">
+
+                    <label for="studySubject">
+                        CURRENTLY STUDYING
+                    </label>
+
+                    <select id="studySubject">
+
+                        <option value="General study">
+                            General study
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- CIRCULAR TIMER -->
+
+                <div class="timer-circle">
+
+                    <svg viewBox="0 0 240 240"
+                         aria-hidden="true">
+
+                        <circle class="timer-ring-background"
+                                cx="120"
+                                cy="120"
+                                r="108"></circle>
+
+                        <circle class="timer-ring-progress"
+                                id="timerRing"
+                                cx="120"
+                                cy="120"
+                                r="108"></circle>
+
+                    </svg>
+
+                    <div class="timer-center">
+
+                        <span id="timerDisplay"
+                              role="timer">
+
+                            25:00
+
+                        </span>
+
+                        <span id="timerStatus">
+
+                            READY TO FOCUS
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TIMER CONTROLS -->
+
+                <div class="timer-controls">
+
+                    <button id="resetTimer"
+                            class="timer-icon-button"
+                            title="Reset timer"
+                            aria-label="Reset timer">
+
+                        <i data-lucide="rotate-ccw"></i>
+
+                    </button>
+
+                    <button id="startTimer"
+                            class="timer-start-button">
+
+                        <i data-lucide="play"></i>
+
+                        <span id="startTimerText">
+                            Start focus
+                        </span>
+
+                    </button>
+
+                    <button id="skipTimer"
+                            class="timer-icon-button"
+                            title="Skip session"
+                            aria-label="Skip session">
+
+                        <i data-lucide="skip-forward"></i>
+
+                    </button>
+
+                </div>
+
+
+                <!-- DURATION PRESETS -->
+
+                <div class="timer-presets">
+
+                    <span>Focus duration</span>
+
+                    <div class="preset-options">
+
+                        <button data-minutes="25">25m</button>
+
+                        <button data-minutes="45">45m</button>
+
+                        <button data-minutes="60">60m</button>
+
+                        <button data-minutes="90">90m</button>
+
+                    </div>
+
+                </div>
+
+                <p class="timer-quote">
+                    Small progress is still progress.
+                </p>
+
+            </article>
+
+
+            <!-- SPOTIFY MUSIC CORNER -->
+
+            <article class="study-card music-card">
+
+                <div class="study-section-heading">
+
+                    <div>
+
+                        <span class="music-eyebrow">
+                            POWERED BY SPOTIFY
+                        </span>
+
+                        <h2>Set the mood<span>.</span></h2>
+
+                        <p>Good music. Better focus.</p>
+
+                    </div>
+
+                    <div class="spotify-symbol">
+
+                        <svg viewBox="0 0 24 24"
+                             aria-label="Spotify">
+
+                            <circle cx="12"
+                                    cy="12"
+                                    r="12"
+                                    fill="#1DB954"/>
+
+                            <path d="M5.5 9 Q12 6 18.5 10
+                                     M6.5 12.5 Q12 10 17.5 13.5
+                                     M7.5 16 Q12 14 16.5 17"
+                                  fill="none"
+                                  stroke="#171717"
+                                  stroke-width="1.8"
+                                  stroke-linecap="round"/>
+
+                        </svg>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CURATED PLAYLISTS -->
+
+                <div class="playlist-section-label">
+
+                    CURATED FOR YOUR FOCUS
+
+                </div>
+
+                <div class="playlist-grid"
+                     id="curatedPlaylists"></div>
+
+
+                <!-- SPOTIFY EMBED -->
+
+                <div class="spotify-player-section"
+                     id="spotifyPlayerSection">
+
+                    <div class="now-playing-header">
+
+                        <div>
+
+                            <span>SELECTED PLAYLIST</span>
+
+                            <strong id="nowPlayingTitle">
+                                Choose your vibe
+                            </strong>
+
+                        </div>
+
+                        <a id="openSpotifyLink"
+                           href="#"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="hidden"
+                           aria-label="Open playlist in Spotify">
+
+                            <i data-lucide="external-link"></i>
+
+                        </a>
+
+                    </div>
+
+                    <div id="spotifyPlaceholder"
+                         class="spotify-placeholder">
+
+                        <i data-lucide="music-2"></i>
+
+                        <p>
+                            Select a playlist to start listening.
+                        </p>
+
+                    </div>
+
+                    <iframe id="spotifyPlayer"
+                            class="hidden"
+                            title="Spotify playlist player"
+                            width="100%"
+                            height="152"
+                            loading="lazy"
+                            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                            allowfullscreen>
+                    </iframe>
+
+                </div>
+
+
+                <!-- PERSONAL PLAYLIST COLLECTION -->
+
+                <div class="personal-playlist-heading">
+
+                    <div>
+
+                        <h3>My collection</h3>
+
+                        <p>Your space, your music.</p>
+
+                    </div>
+
+                    <button id="addPlaylistButton"
+                            class="add-playlist-button"
+                            title="Add playlist"
+                            aria-label="Add playlist">
+
+                        <i data-lucide="plus"></i>
+
+                    </button>
+
+                </div>
+
+                <div id="personalPlaylists"
+                     class="personal-playlists"></div>
+
+                <button id="emptyPlaylistButton"
+                        class="playlist-empty-button">
+
+                    <i data-lucide="plus-circle"></i>
+
+                    <strong>Add your own playlist</strong>
+
+                    <small>
+                        Bring your favourite Spotify music here.
+                    </small>
+
+                </button>
+
+                <p class="spotify-note">
+
+                    Spotify playback may require signing in
+                    to your Spotify account.
+
+                </p>
+
+            </article>
+
+        </section>
+
+
+        <!-- STUDY STATISTICS -->
+
+        <section class="study-stats">
+
+            <article class="study-card study-stat">
+
+                <div class="study-stat-icon">
+                    <i data-lucide="clock"></i>
+                </div>
+
+                <p>Today's focus</p>
+
+                <h2 id="todayStudyTime">0m</h2>
+
+                <small>Completed focus time</small>
+
+            </article>
+
+            <article class="study-card study-stat">
+
+                <div class="study-stat-icon">
+                    <i data-lucide="book-open"></i>
+                </div>
+
+                <p>Sessions today</p>
+
+                <h2 id="todaySessionCount">0</h2>
+
+                <small>Completed focus sessions</small>
+
+            </article>
+
+            <article class="study-card study-stat">
+
+                <div class="study-stat-icon">
+                    <i data-lucide="calendar-days"></i>
+                </div>
+
+                <p>This week's focus</p>
+
+                <h2 id="weeklyStudyTime">0m</h2>
+
+                <small>Monday to Sunday</small>
+
+            </article>
+
+        </section>
+
+
+        <!-- DAILY GOAL -->
+
+        <section class="study-card daily-goal-card">
+
+            <div class="study-section-heading">
+
+                <div>
+
+                    <h2>Today's study goal</h2>
+
+                    <p id="studyGoalDescription">
+                        Every minute counts.
+                    </p>
+
+                </div>
+
+                <strong id="studyGoalPercentage">
+                    0%
+                </strong>
+
+            </div>
+
+            <div class="study-goal-track"
+                 id="studyGoalTrack"
+                 role="progressbar"
+                 aria-label="Daily study goal"
+                 aria-valuemin="0"
+                 aria-valuemax="100"
+                 aria-valuenow="0">
+
+                <div id="studyGoalFill"></div>
+
+            </div>
+
+            <div class="goal-footer">
+
+                <span id="studyGoalMinutes">
+                    0 of 120 minutes
+                </span>
+
+                <a href="profile.html">
+
+                    Change goal
+
+                    <i data-lucide="arrow-up-right"></i>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- SESSION HISTORY -->
+
+        <section class="study-card session-history-card">
+
+            <div class="study-section-heading">
+
+                <div>
+
+                    <h2>Focus history</h2>
+
+                    <p>Look back at the time you invested.</p>
+
+                </div>
+
+                <select id="historyFilter"
+                        class="ss-input"
+                        aria-label="Filter focus history">
+
+                    <option value="all">All sessions</option>
+
+                    <option value="today">Today</option>
+
+                    <option value="week">This week</option>
+
+                </select>
+
+            </div>
+
+            <div id="sessionHistory"></div>
+
+            <div id="sessionEmpty"
+                 class="session-empty">
+
+                <i data-lucide="hourglass"></i>
+
+                <h3>Your focus journey starts here.</h3>
+
+                <p>
+                    Complete a focus session and it will
+                    automatically appear here.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="profile-footer">
+
+            &copy; 2026 StudySpace.
+            Make room for your growth.
+
+        </footer>
+
+    </main>
+
+
+    <!-- TIMER SETTINGS DIALOG -->
+
+    <dialog id="timerSettingsDialog"
+            class="edit-dialog">
+
+        <div class="dialog-header">
+
+            <div>
+
+                <h2>Find your rhythm.</h2>
+
+                <p>Customise your focus and break durations.</p>
+
+            </div>
+
+            <button type="button"
+                    id="closeTimerSettings"
+                    class="close-button"
+                    aria-label="Close settings">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <form id="timerSettingsForm">
+
+            <div class="form-group">
+
+                <label for="focusDuration">
+                    Focus duration (minutes)
+                </label>
+
+                <input type="number"
+                       id="focusDuration"
+                       class="ss-input"
+                       min="1"
+                       max="180"
+                       value="25"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="shortDuration">
+                    Short break (minutes)
+                </label>
+
+                <input type="number"
+                       id="shortDuration"
+                       class="ss-input"
+                       min="1"
+                       max="60"
+                       value="5"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="longDuration">
+                    Long break (minutes)
+                </label>
+
+                <input type="number"
+                       id="longDuration"
+                       class="ss-input"
+                       min="1"
+                       max="120"
+                       value="15"
+                       required>
+
+            </div>
+
+            <label class="timer-checkbox">
+
+                <input type="checkbox"
+                       id="completionSound"
+                       checked>
+
+                Play a sound when the timer finishes
+
+            </label>
+
+            <p id="timerSettingsMessage"
+               class="form-message"></p>
+
+            <button type="submit"
+                    class="primary-button">
+
+                Save settings
+
+                <i data-lucide="check"></i>
+
+            </button>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- ADD PLAYLIST DIALOG -->
+
+    <dialog id="playlistDialog"
+            class="edit-dialog">
+
+        <div class="dialog-header">
+
+            <div>
+
+                <h2>Make it your vibe.</h2>
+
+                <p>Add a Spotify playlist to your collection.</p>
+
+            </div>
+
+            <button type="button"
+                    id="closePlaylistDialog"
+                    class="close-button"
+                    aria-label="Close playlist dialog">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <form id="playlistForm">
+
+            <div class="form-group">
+
+                <label for="playlistName">
+                    Playlist name
+                </label>
+
+                <input type="text"
+                       id="playlistName"
+                       class="ss-input"
+                       placeholder="e.g. Late night study"
+                       maxlength="60"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="playlistURL">
+                    Spotify playlist link
+                </label>
+
+                <input type="url"
+                       id="playlistURL"
+                       class="ss-input"
+                       placeholder="https://open.spotify.com/playlist/..."
+                       required>
+
+            </div>
+
+            <div class="playlist-instructions">
+
+                <i data-lucide="info"></i>
+
+                <p>
+
+                    Open Spotify, choose a playlist,
+                    select Share and copy the playlist link.
+
+                </p>
+
+            </div>
+
+            <p id="playlistMessage"
+               class="form-message"
+               role="status"></p>
+
+            <button type="submit"
+                    class="primary-button">
+
+                Add to my collection
+
+                <i data-lucide="plus"></i>
+
+            </button>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- TOAST -->
+
+    <div id="studyToast"
+         class="profile-toast"
+         role="status"></div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script src="js/studyroom.js"></script>
+
+</body>
+
+</html>

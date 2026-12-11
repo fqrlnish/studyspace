@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Personalise your StudySpace workspace and manage your account.">
+
+    <title>Settings | StudySpace</title>
+
+    <!-- Shared JavaScript: load theme early -->
+    <script src="js/script.js"></script>
+
+    <!-- Apply saved theme before displaying the page -->
+    <script>
+        (() => {
+            const user = getUser();
+
+            const themes = {
+                "#D40000": "#B80000",
+                "#2457C5": "#19449E",
+                "#7952B3": "#634096",
+                "#28754E": "#205F40"
+            };
+
+            const color = user?.accentColor || "#D40000";
+
+            const primary = Object.hasOwn(themes, color)
+                ? color
+                : "#D40000";
+
+            document.documentElement.style.setProperty(
+                "--primary", primary
+            );
+
+            document.documentElement.style.setProperty(
+                "--primary-hover", themes[primary]
+            );
+        })();
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/settings.css">
+
+</head>
+
+<body class="profile-page settings-page">
+
+    <!-- SIDEBAR -->
+
+    <aside class="profile-sidebar" id="sidebar">
+
+        <a href="dashboard.html" class="sidebar-logo">
+            studyspace<span>.</span>
+        </a>
+
+        <p class="nav-label">WORKSPACE</p>
+
+        <nav class="profile-navigation">
+
+            <a href="dashboard.html">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </a>
+
+            <a href="profile.html">
+                <i data-lucide="user-round"></i>
+                My Profile
+            </a>
+
+            <a href="academics.html">
+                <i data-lucide="graduation-cap"></i>
+                Academics
+            </a>
+
+            <a href="studyroom.html">
+                <i data-lucide="headphones"></i>
+                Study Room
+            </a>
+
+            <a href="planner.html">
+                <i data-lucide="calendar-days"></i>
+                Study Planner
+            </a>
+
+            <a href="progress.html">
+                <i data-lucide="chart-no-axes-combined"></i>
+                My Progress
+            </a>
+
+            <p class="nav-label preferences-label">PREFERENCES</p>
+
+            <a href="settings.html" class="active" aria-current="page">
+                <i data-lucide="settings"></i>
+                Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-student">
+
+                <div class="small-avatar" id="sidebarAvatar"></div>
+
+                <div>
+                    <strong id="sidebarName">Student</strong>
+                    <small>Student workspace</small>
+                </div>
+
+            </div>
+
+            <button id="logoutButton" class="logout-button">
+                <i data-lucide="log-out"></i>
+                Sign out
+            </button>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="profile-main settings-main">
+
+        <header class="profile-header">
+
+            <div class="header-title">
+
+                <button id="menuButton" class="menu-button"
+                        aria-label="Open navigation"
+                        aria-expanded="false">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+                    <h1>Settings</h1>
+                    <p>Your space, your way.</p>
+                </div>
+
+            </div>
+
+            <a href="profile.html" class="small-avatar"
+               id="settingsAvatar" aria-label="My Profile"></a>
+
+        </header>
+
+
+        <!-- HERO BANNER -->
+
+        <section class="settings-banner">
+
+            <div class="settings-banner-content">
+
+                <span class="settings-eyebrow">
+                    MAKE IT YOURS
+                </span>
+
+                <h2>It's all about you.</h2>
+
+                <p>
+                    Personalise your workspace to match
+                    the way you study.
+                </p>
+
+            </div>
+
+            <i data-lucide="sliders-horizontal"
+               class="settings-banner-decoration"></i>
+
+        </section>
+
+
+        <!-- SETTINGS LAYOUT -->
+
+        <div class="settings-layout">
+
+            <!-- SETTINGS SECTION NAVIGATION -->
+
+            <aside class="settings-section-nav">
+
+                <p>YOUR PREFERENCES</p>
+
+                <a href="#account" class="active">
+                    <i data-lucide="user-round"></i>
+                    Account
+                </a>
+
+                <a href="#appearance">
+                    <i data-lucide="palette"></i>
+                    Appearance
+                </a>
+
+                <a href="#studyPreferences">
+                    <i data-lucide="timer"></i>
+                    Study preferences
+                </a>
+
+                <a href="#security">
+                    <i data-lucide="shield-check"></i>
+                    Security
+                </a>
+
+                <a href="#dataManagement">
+                    <i data-lucide="database"></i>
+                    Data management
+                </a>
+
+                <a href="#about">
+                    <i data-lucide="info"></i>
+                    About
+                </a>
+
+            </aside>
+
+
+            <div class="settings-content">
+
+
+                <!-- ACCOUNT SETTINGS -->
+
+                <section class="settings-card" id="account">
+
+                    <div class="settings-card-heading">
+
+                        <div class="settings-icon">
+                            <i data-lucide="user-round"></i>
+                        </div>
+
+                        <div>
+                            <h2>Account information</h2>
+                            <p>Manage your personal details.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="settings-profile-preview">
+
+                        <div id="accountAvatar"
+                             class="settings-profile-avatar"></div>
+
+                        <div>
+                            <h3 id="accountDisplayName">Student</h3>
+                            <p id="accountDisplayEmail"></p>
+
+                            <a href="profile.html" class="settings-link">
+                                Edit full profile
+                                <i data-lucide="arrow-up-right"></i>
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <form id="accountForm">
+
+                        <div class="settings-form-group">
+
+                            <label for="accountName">Full name</label>
+
+                            <input type="text"
+                                   id="accountName"
+                                   maxlength="80"
+                                   minlength="2"
+                                   class="ss-input"
+                                   required>
+
+                        </div>
+
+                        <div class="settings-form-group">
+
+                            <label for="accountEmail">
+                                Email address
+                            </label>
+
+                            <input type="email"
+                                   id="accountEmail"
+                                   class="ss-input"
+                                   readonly>
+
+                            <small>
+                                Your registered email is used to sign in.
+                            </small>
+
+                        </div>
+
+                        <div class="settings-form-footer">
+
+                            <button type="submit"
+                                    class="settings-primary-button">
+                                <i data-lucide="save"></i>
+                                Save changes
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+
+                <!-- APPEARANCE -->
+
+                <section class="settings-card" id="appearance">
+
+                    <div class="settings-card-heading">
+
+                        <div class="settings-icon">
+                            <i data-lucide="palette"></i>
+                        </div>
+
+                        <div>
+                            <h2>Appearance</h2>
+                            <p>Give your workspace a personal touch.</p>
+                        </div>
+
+                    </div>
+
+                    <h3 class="settings-subheading">
+                        Accent colour
+                    </h3>
+
+                    <p class="settings-description">
+                        Choose a colour that matches your personality.
+                    </p>
+
+                    <div class="settings-theme-grid">
+
+                        <button type="button"
+                                class="settings-theme-option"
+                                data-color="#D40000"
+                                aria-pressed="false">
+
+                            <span class="theme-colour racing-red">
+                                <i data-lucide="check"></i>
+                            </span>
+
+                            <strong>Racing Red</strong>
+                            <small>Bold & focused</small>
+
+                        </button>
+
+                        <button type="button"
+                                class="settings-theme-option"
+                                data-color="#2457C5"
+                                aria-pressed="false">
+
+                            <span class="theme-colour ocean-blue">
+                                <i data-lucide="check"></i>
+                            </span>
+
+                            <strong>Ocean Blue</strong>
+                            <small>Calm & clear</small>
+
+                        </button>
+
+                        <button type="button"
+                                class="settings-theme-option"
+                                data-color="#7952B3"
+                                aria-pressed="false">
+
+                            <span class="theme-colour lavender">
+                                <i data-lucide="check"></i>
+                            </span>
+
+                            <strong>Lavender</strong>
+                            <small>Soft & creative</small>
+
+                        </button>
+
+                        <button type="button"
+                                class="settings-theme-option"
+                                data-color="#28754E"
+                                aria-pressed="false">
+
+                            <span class="theme-colour forest-green">
+                                <i data-lucide="check"></i>
+                            </span>
+
+                            <strong>Forest Green</strong>
+                            <small>Fresh & grounded</small>
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- LIVE THEME PREVIEW -->
+
+                    <div class="theme-preview">
+
+                        <div class="theme-preview-sidebar">
+
+                            <strong>
+                                studyspace<span>.</span>
+                            </strong>
+
+                            <div class="preview-nav-item active">
+                                <i data-lucide="layout-dashboard"></i>
+                                Dashboard
+                            </div>
+
+                            <div class="preview-nav-item">
+                                <i data-lucide="book-open"></i>
+                                Academics
+                            </div>
+
+                            <div class="preview-nav-item">
+                                <i data-lucide="headphones"></i>
+                                Study Room
+                            </div>
+
+                        </div>
+
+                        <div class="theme-preview-content">
+
+                            <span>LIVE PREVIEW</span>
+
+                            <h3>Make room for your growth.</h3>
+
+                            <div class="preview-mini-card">
+
+                                <small>Daily study goal</small>
+
+                                <strong>75%</strong>
+
+                                <div class="preview-progress-track">
+                                    <div></div>
+                                </div>
+
+                            </div>
+
+                            <div class="preview-action">
+                                Start focusing
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="settings-info-note">
+
+                        <i data-lucide="info"></i>
+
+                        <p>
+                            Your accent colour is saved automatically
+                            and shared across your workspace.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- STUDY PREFERENCES -->
+
+                <section class="settings-card" id="studyPreferences">
+
+                    <div class="settings-card-heading">
+
+                        <div class="settings-icon">
+                            <i data-lucide="timer"></i>
+                        </div>
+
+                        <div>
+                            <h2>Study preferences</h2>
+                            <p>Build a routine that works for you.</p>
+                        </div>
+
+                    </div>
+
+                    <form id="studyPreferencesForm">
+
+                        <div class="goal-setting-heading">
+
+                            <div>
+                                <h3>Daily study goal</h3>
+
+                                <p>
+                                    How much time do you want
+                                    to study each day?
+                                </p>
+                            </div>
+
+                            <strong id="goalDisplay">2h</strong>
+
+                        </div>
+
+                        <input type="range"
+                               id="studyGoalRange"
+                               class="study-goal-range"
+                               min="25"
+                               max="720"
+                               step="5"
+                               value="120"
+                               aria-label="Daily study goal in minutes">
+
+                        <div class="goal-range-labels">
+                            <span>25 min</span>
+                            <span>6 hours</span>
+                            <span>12 hours</span>
+                        </div>
+
+                        <div class="settings-form-group">
+
+                            <label for="studyGoalMinutes">
+                                Daily goal in minutes
+                            </label>
+
+                            <input type="number"
+                                   id="studyGoalMinutes"
+                                   class="ss-input"
+                                   min="25"
+                                   max="720"
+                                   step="1"
+                                   value="120"
+                                   required>
+
+                            <small>
+                                Choose a goal between 25 minutes
+                                and 12 hours.
+                            </small>
+
+                        </div>
+
+                        <div class="settings-info-note">
+
+                            <i data-lucide="heart"></i>
+
+                            <p>
+                                Consistency matters more than
+                                long study hours. Remember to rest.
+                            </p>
+
+                        </div>
+
+                        <div class="settings-form-footer">
+
+                            <button type="submit"
+                                    class="settings-primary-button">
+                                <i data-lucide="save"></i>
+                                Save preferences
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <div class="settings-divider"></div>
+
+                    <div class="settings-action-row">
+
+                        <div>
+                            <h3>Focus timer preferences</h3>
+                            <p>
+                                Customise your focus and break durations
+                                in the Study Room.
+                            </p>
+                        </div>
+
+                        <a href="study-room.html"
+                           class="settings-outline-button">
+                            Study Room
+                            <i data-lucide="arrow-up-right"></i>
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+                <!-- SECURITY -->
+
+                <section class="settings-card" id="security">
+
+                    <div class="settings-card-heading">
+
+                        <div class="settings-icon">
+                            <i data-lucide="shield-check"></i>
+                        </div>
+
+                        <div>
+                            <h2>Privacy & security</h2>
+                            <p>Manage your account access.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="settings-action-row">
+
+                        <div>
+                            <h3>Change password</h3>
+                            <p>Update your account password.</p>
+                        </div>
+
+                        <button type="button"
+                                id="changePasswordButton"
+                                class="settings-outline-button">
+
+                            <i data-lucide="lock-keyhole"></i>
+                            Change password
+
+                        </button>
+
+                    </div>
+
+                    <div class="settings-divider"></div>
+
+                    <div class="settings-action-row">
+
+                        <div>
+                            <h3>Sign out</h3>
+                            <p>End your current StudySpace session.</p>
+                        </div>
+
+                        <button type="button"
+                                id="settingsLogoutButton"
+                                class="settings-outline-button">
+
+                            <i data-lucide="log-out"></i>
+                            Sign out
+
+                        </button>
+
+                    </div>
+
+                    <div class="settings-info-note">
+
+                        <i data-lucide="info"></i>
+
+                        <p>
+                            StudySpace is an educational prototype.
+                            Your account and records are stored locally
+                            in this browser, not on an online server.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- DATA MANAGEMENT -->
+
+                <section class="settings-card" id="dataManagement">
+
+                    <div class="settings-card-heading">
+
+                        <div class="settings-icon">
+                            <i data-lucide="database"></i>
+                        </div>
+
+                        <div>
+                            <h2>Data management</h2>
+                            <p>Your information belongs to you.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="storage-summary">
+
+                        <div>
+                            <i data-lucide="timer"></i>
+                            <strong id="storedSessions">0</strong>
+                            <span>Study sessions</span>
+                        </div>
+
+                        <div>
+                            <i data-lucide="list-checks"></i>
+                            <strong id="storedTasks">0</strong>
+                            <span>Tasks</span>
+                        </div>
+
+                        <div>
+                            <i data-lucide="book-open"></i>
+                            <strong id="storedSubjects">0</strong>
+                            <span>Subjects</span>
+                        </div>
+
+                        <div>
+                            <i data-lucide="graduation-cap"></i>
+                            <strong id="storedSemesters">0</strong>
+                            <span>Semesters</span>
+                        </div>
+
+                    </div>
+
+                    <div class="settings-action-row">
+
+                        <div>
+                            <h3>Export your data</h3>
+                            <p>
+                                Download a JSON copy of your profile,
+                                study records, tasks and academic results.
+                            </p>
+                        </div>
+
+                        <button type="button"
+                                id="exportDataButton"
+                                class="settings-outline-button">
+
+                            <i data-lucide="download"></i>
+                            Export data
+
+                        </button>
+
+                    </div>
+
+                    <div class="settings-divider"></div>
+
+                    <div class="danger-zone">
+
+                        <div class="danger-heading">
+                            <i data-lucide="triangle-alert"></i>
+                            <h3>Danger zone</h3>
+                        </div>
+
+                        <div class="settings-action-row">
+
+                            <div>
+                                <h3>Reset study records</h3>
+
+                                <p>
+                                    Permanently remove your focus sessions,
+                                    tasks, subjects and semester results.
+                                    Your account and profile will remain.
+                                </p>
+                            </div>
+
+                            <button type="button"
+                                    id="resetDataButton"
+                                    class="settings-danger-button">
+
+                                <i data-lucide="trash-2"></i>
+                                Reset records
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ABOUT -->
+
+                <section class="settings-card" id="about">
+
+                    <div class="settings-card-heading">
+
+                        <div class="settings-icon">
+                            <i data-lucide="info"></i>
+                        </div>
+
+                        <div>
+                            <h2>About StudySpace</h2>
+                            <p>A little more about your workspace.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="about-brand">
+
+                        <h2>studyspace<span>.</span></h2>
+
+                        <p>Make room for your growth.</p>
+
+                        <span class="version-label">
+                            Version 1.0.0
+                        </span>
+
+                    </div>
+
+                    <p class="about-description">
+
+                        StudySpace is a personalised student
+                        productivity platform designed to help
+                        students organise their academic life,
+                        develop consistent study habits and
+                        create a comfortable digital workspace.
+
+                    </p>
+
+                    <div class="about-details">
+
+                        <div>
+                            <span>Project type</span>
+                            <strong>Individual web development project</strong>
+                        </div>
+
+                        <div>
+                            <span>Course code</span>
+                            <strong>IMS566</strong>
+                        </div>
+
+                        <div>
+                            <span>Course name</span>
+                            <strong>
+                                Advanced Web Design Development
+                                and Content Management
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>Release</span>
+                            <strong>2026</strong>
+                        </div>
+
+                    </div>
+
+                    <h3 class="settings-subheading">
+                        Built with
+                    </h3>
+
+                    <div class="technology-list">
+
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                        <span>Bootstrap 5</span>
+                        <span>Chart.js</span>
+                        <span>Lucide Icons</span>
+                        <span>LocalStorage</span>
+                        <span>Spotify Embed</span>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+        <footer class="profile-footer">
+            &copy; 2026 StudySpace. Make room for your growth.
+        </footer>
+
+    </main>
+
+
+    <!-- CHANGE PASSWORD DIALOG -->
+
+    <dialog id="passwordDialog" class="edit-dialog settings-dialog">
+
+        <div class="settings-dialog-heading">
+
+            <div>
+                <h2>Change password</h2>
+                <p>Choose a new password for your account.</p>
+            </div>
+
+            <button type="button"
+                    id="closePasswordDialog"
+                    class="settings-close-button"
+                    aria-label="Close dialog">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <form id="passwordForm">
+
+            <div class="settings-form-group">
+
+                <label for="currentPassword">
+                    Current password
+                </label>
+
+                <input type="password"
+                       id="currentPassword"
+                       class="ss-input"
+                       autocomplete="current-password"
+                       required>
+
+            </div>
+
+            <div class="settings-form-group">
+
+                <label for="newPassword">
+                    New password
+                </label>
+
+                <input type="password"
+                       id="newPassword"
+                       class="ss-input"
+                       minlength="8"
+                       autocomplete="new-password"
+                       required>
+
+                <small>Use at least 8 characters.</small>
+
+            </div>
+
+            <div class="settings-form-group">
+
+                <label for="confirmPassword">
+                    Confirm new password
+                </label>
+
+                <input type="password"
+                       id="confirmPassword"
+                       class="ss-input"
+                       autocomplete="new-password"
+                       required>
+
+            </div>
+
+            <p id="passwordMessage"
+               class="settings-form-message"
+               role="alert"></p>
+
+            <button type="submit"
+                    id="savePasswordButton"
+                    class="settings-primary-button full-width">
+
+                Update password
+
+            </button>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- RESET RECORDS DIALOG -->
+
+    <dialog id="resetDialog" class="edit-dialog settings-dialog">
+
+        <div class="settings-dialog-heading">
+
+            <div>
+                <h2>Reset study records?</h2>
+                <p>This action cannot be undone.</p>
+            </div>
+
+            <button type="button"
+                    id="closeResetDialog"
+                    class="settings-close-button"
+                    aria-label="Close dialog">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <p class="reset-warning">
+
+            Your study sessions, planner tasks, subjects and
+            semester results will be permanently removed.
+
+            Export your data first if you want to keep a copy.
+
+        </p>
+
+        <form id="resetForm">
+
+            <div class="settings-form-group">
+
+                <label for="resetConfirmation">
+                    Type RESET to confirm
+                </label>
+
+                <input type="text"
+                       id="resetConfirmation"
+                       class="ss-input"
+                       placeholder="RESET"
+                       autocomplete="off"
+                       required>
+
+            </div>
+
+            <p id="resetMessage"
+               class="settings-form-message"
+               role="alert"></p>
+
+            <div class="reset-dialog-actions">
+
+                <button type="button"
+                        id="cancelResetButton"
+                        class="settings-outline-button">
+
+                    Cancel
+
+                </button>
+
+                <button type="submit"
+                        class="settings-danger-button">
+
+                    Reset my records
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- TOAST -->
+
+    <div id="settingsToast"
+         class="profile-toast"
+         role="status"></div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script src="js/settings.js"></script>
+
+</body>
+
+</html>
