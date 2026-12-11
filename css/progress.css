@@ -1,0 +1,872 @@
+/* ==========================================
+   STUDYSPACE - MY PROGRESS
+   ========================================== */
+
+
+/* 01. GENERAL */
+
+.progress-main {
+    min-width: 0;
+}
+
+.progress-card {
+    min-width: 0;
+    padding: 24px;
+    background: #FFFFFF;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.progress-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+#progressAvatar {
+    width: 42px;
+    height: 42px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.progress-button,
+.progress-outline-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.progress-button {
+    background: var(--primary);
+    color: #FFFFFF;
+    border: 1px solid var(--primary);
+}
+
+.progress-button:hover {
+    background: var(--primary-hover);
+    color: #FFFFFF;
+}
+
+.progress-outline-button {
+    background: #FFFFFF;
+    color: #262626;
+    border: 1px solid #DDDDDD;
+}
+
+.progress-outline-button:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.progress-button svg,
+.progress-outline-button svg {
+    width: 15px;
+    height: 15px;
+}
+
+.progress-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.progress-text-link svg {
+    width: 14px;
+    height: 14px;
+}
+
+
+/* 02. HERO BANNER */
+
+.progress-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 210px;
+    padding: 32px;
+    margin-bottom: 28px;
+    background: #171717;
+    color: #FFFFFF;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.progress-banner-content {
+    position: relative;
+    z-index: 1;
+}
+
+.progress-eyebrow {
+    display: block;
+    color: #AAAAAA;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    margin-bottom: 14px;
+}
+
+.progress-banner h2 {
+    color: #FFFFFF;
+    font-size: clamp(25px, 3vw, 36px);
+    font-weight: 800;
+    letter-spacing: -1.3px;
+    margin-bottom: 12px;
+}
+
+.progress-banner p {
+    color: #BBBBBB;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.banner-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 15px;
+    background: #FFFFFF;
+    color: #171717;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.banner-link:hover {
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+.banner-link svg {
+    width: 15px;
+    height: 15px;
+}
+
+.progress-banner-decoration {
+    position: absolute;
+    right: 25px;
+    bottom: -65px;
+    width: 320px;
+    height: 320px;
+    color: #FFFFFF;
+    opacity: .07;
+    stroke-width: 1.2;
+}
+
+
+/* 03. PERIOD FILTER */
+
+.progress-period {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.progress-period h2 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -.6px;
+    margin-bottom: 5px;
+}
+
+.progress-period p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0;
+}
+
+.period-buttons {
+    display: flex;
+    gap: 4px;
+    padding: 5px;
+    background: #EDEBE7;
+    border-radius: 10px;
+}
+
+.period-buttons button {
+    padding: 9px 14px;
+    background: transparent;
+    color: #666666;
+    border: none;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+.period-buttons button.active {
+    background: #FFFFFF;
+    color: var(--primary);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .05);
+}
+
+
+/* 04. STATISTICS */
+
+.progress-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.progress-stat-icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    margin-bottom: 16px;
+    background: var(--background);
+    color: var(--primary);
+    border-radius: 10px;
+}
+
+.progress-stat-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.progress-stat p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.progress-stat h2 {
+    font-size: clamp(23px, 2.5vw, 32px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 6px;
+}
+
+.progress-stat small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+
+/* 05. GRID LAYOUT */
+
+.progress-overview-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.progress-two-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.progress-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.progress-section-heading h2 {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -.5px;
+    margin-bottom: 6px;
+}
+
+.progress-section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0;
+}
+
+.progress-section-icon {
+    width: 23px;
+    height: 23px;
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+
+/* 06. CHARTS */
+
+.progress-chart-container {
+    position: relative;
+    width: 100%;
+    height: 290px;
+}
+
+.subject-chart-container {
+    position: relative;
+    height: 225px;
+    max-width: 290px;
+    margin: 0 auto 24px;
+}
+
+.academic-chart-container {
+    position: relative;
+    width: 100%;
+    height: 280px;
+}
+
+.subject-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.subject-legend-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+}
+
+.subject-legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.subject-legend-name {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: #555555;
+}
+
+.subject-legend-value {
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+
+/* 07. DAILY GOAL */
+
+.goal-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.goal-card .progress-section-heading {
+    width: 100%;
+    text-align: left;
+}
+
+.daily-goal-ring {
+    position: relative;
+    width: 175px;
+    height: 175px;
+    margin: 4px auto 18px;
+}
+
+.daily-goal-ring svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.goal-ring-track,
+.goal-ring-fill {
+    fill: none;
+    stroke-width: 10;
+}
+
+.goal-ring-track {
+    stroke: #EEEEEE;
+}
+
+.goal-ring-fill {
+    stroke: var(--primary);
+    stroke-linecap: round;
+    stroke-dasharray: 420.973;
+    stroke-dashoffset: 420.973;
+    transition: stroke-dashoffset .5s ease;
+}
+
+.goal-ring-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.goal-ring-content strong {
+    color: var(--primary);
+    font-family: var(--heading-font);
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.goal-ring-content span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.goal-card h3 {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.goal-card > p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.goal-card > .progress-button {
+    margin-top: auto;
+}
+
+
+/* 08. PRODUCTIVITY INSIGHTS */
+
+.insight-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid #EEEEEE;
+}
+
+.insight-icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    background: var(--background);
+    color: var(--primary);
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.insight-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.insight-row p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 4px;
+}
+
+.insight-row h3 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.insight-row small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.task-progress-section {
+    padding-top: 24px;
+}
+
+.task-progress-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+#taskProgressPercentage {
+    color: var(--primary);
+}
+
+.task-progress-track {
+    height: 8px;
+    background: #EEEEEE;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#taskProgressFill {
+    height: 100%;
+    width: 0;
+    background: var(--primary);
+    border-radius: 20px;
+    transition: width .4s ease;
+}
+
+#taskProgressText {
+    color: var(--muted);
+    font-size: 11px;
+    margin: 12px 0 18px;
+}
+
+
+/* 09. ACADEMIC GROWTH */
+
+.academic-growth-card {
+    margin-bottom: 24px;
+}
+
+.academic-mini-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 26px;
+}
+
+.academic-mini-stats > div {
+    padding: 17px;
+    background: var(--background);
+    border-radius: 10px;
+}
+
+.academic-mini-stats span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.academic-mini-stats strong {
+    color: #171717;
+    font-family: var(--heading-font);
+    font-size: 26px;
+    font-weight: 800;
+}
+
+#bestGPA {
+    color: var(--primary);
+}
+
+
+/* 10. SESSION HISTORY */
+
+.session-history-card {
+    margin-bottom: 24px;
+}
+
+.history-filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.history-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #DDDDDD;
+    border-radius: 9px;
+}
+
+.history-search:focus-within {
+    border-color: var(--primary);
+}
+
+.history-search svg {
+    width: 17px;
+    height: 17px;
+    color: #888888;
+    flex-shrink: 0;
+}
+
+.history-search input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 12px;
+}
+
+.history-filters select {
+    width: 180px;
+    font-size: 12px;
+}
+
+.progress-table {
+    width: 100%;
+    min-width: 530px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.progress-table th {
+    padding: 13px 14px;
+    background: #F7F7F7;
+    color: #666666;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.progress-table th:first-child {
+    border-radius: 8px 0 0 8px;
+}
+
+.progress-table th:last-child {
+    border-radius: 0 8px 8px 0;
+}
+
+.progress-table td {
+    padding: 16px 14px;
+    border-bottom: 1px solid #EEEEEE;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.session-subject {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.session-subject-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    background: var(--background);
+    color: var(--primary);
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.session-subject-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+.session-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #28754E;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.session-status svg {
+    width: 14px;
+    height: 14px;
+}
+
+.history-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.history-footer p {
+    color: var(--muted);
+    font-size: 11px;
+    margin: 0;
+}
+
+
+/* 11. EMPTY STATES */
+
+.progress-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    padding: 25px 12px;
+    text-align: center;
+}
+
+.progress-empty > svg {
+    width: 35px;
+    height: 35px;
+    color: #BBBBBB;
+    margin-bottom: 16px;
+}
+
+.progress-empty h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.progress-empty p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+
+/* 12. RESPONSIVE DESIGN */
+
+@media (max-width: 1250px) {
+
+    .progress-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .progress-card {
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 1050px) {
+
+    .progress-overview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .progress-two-columns {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .progress-banner {
+        padding: 24px;
+    }
+
+    .progress-stats {
+        gap: 12px;
+    }
+
+    .progress-overview-grid,
+    .progress-two-columns {
+        gap: 16px;
+    }
+
+    .progress-period {
+        flex-wrap: wrap;
+    }
+
+    .period-buttons {
+        width: 100%;
+    }
+
+    .period-buttons button {
+        flex: 1;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .progress-card {
+        padding: 16px;
+    }
+
+    .progress-header-actions {
+        width: 100%;
+    }
+
+    .progress-header-actions .progress-button {
+        flex: 1;
+    }
+
+    .progress-section-heading {
+        flex-wrap: wrap;
+    }
+
+    .progress-section-heading h2 {
+        font-size: 17px;
+    }
+
+    .progress-chart-container {
+        height: 235px;
+    }
+
+    .academic-chart-container {
+        height: 235px;
+    }
+
+    .academic-mini-stats {
+        gap: 7px;
+    }
+
+    .academic-mini-stats > div {
+        padding: 10px;
+    }
+
+    .academic-mini-stats span {
+        font-size: 9px;
+    }
+
+    .academic-mini-stats strong {
+        font-size: 20px;
+    }
+
+    .history-filters {
+        flex-wrap: wrap;
+    }
+
+    .history-search,
+    .history-filters select {
+        width: 100%;
+        flex-basis: 100%;
+    }
+
+    .period-buttons button {
+        padding: 9px 7px;
+    }
+
+}
+
+
+/* 13. ACCESSIBILITY */
+
+.progress-page button:focus-visible,
+.progress-page a:focus-visible,
+.progress-page select:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .progress-page * {
+        transition: none !important;
+    }
+
+}
+
+/* END OF PROGRESS STYLESHEET */

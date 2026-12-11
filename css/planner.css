@@ -1,0 +1,1023 @@
+/* ==========================================
+   STUDYSPACE - STUDY PLANNER
+   ========================================== */
+
+/* 01. GENERAL */
+
+.planner-main {
+    min-width: 0;
+}
+
+.planner-card {
+    min-width: 0;
+    padding: 24px;
+    background: #FFFFFF;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.planner-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+#plannerAvatar {
+    width: 42px;
+    height: 42px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.planner-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 17px;
+    background: var(--primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.planner-primary:hover {
+    background: var(--primary-hover);
+}
+
+.planner-primary svg {
+    width: 16px;
+    height: 16px;
+}
+
+.planner-icon-button {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    background: #F7F7F7;
+    color: #171717;
+    border: 1px solid #EEEEEE;
+    border-radius: 8px;
+    flex-shrink: 0;
+    transition: var(--transition);
+}
+
+.planner-icon-button:hover {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-color: var(--primary);
+}
+
+.planner-icon-button svg {
+    width: 17px;
+    height: 17px;
+}
+
+.planner-text-button {
+    background: transparent;
+    border: none;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* 02. BANNER */
+
+.planner-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 175px;
+    padding: 30px;
+    margin-bottom: 24px;
+    background: #171717;
+    color: #FFFFFF;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.planner-banner > div {
+    position: relative;
+    z-index: 1;
+}
+
+.planner-eyebrow {
+    display: block;
+    color: #AAAAAA;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.7px;
+    margin-bottom: 13px;
+}
+
+.planner-banner h2 {
+    color: #FFFFFF;
+    font-size: clamp(25px, 3vw, 35px);
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    margin-bottom: 10px;
+}
+
+.planner-banner p {
+    color: #BBBBBB;
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.7;
+}
+
+.banner-decoration {
+    position: absolute;
+    right: 30px;
+    bottom: -55px;
+    width: 245px;
+    height: 245px;
+    color: #FFFFFF;
+    opacity: .07;
+    transform: rotate(-15deg);
+}
+
+
+/* 03. STATISTICS */
+
+.planner-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.planner-stat-icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    margin-bottom: 16px;
+    background: var(--background);
+    color: var(--primary);
+    border-radius: 10px;
+}
+
+.planner-stat-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.completed-icon {
+    background: #E7F4EC;
+    color: #28754E;
+}
+
+.overdue-icon {
+    background: #FCE9E9;
+    color: #B80000;
+}
+
+.planner-stat p {
+    margin-bottom: 6px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.planner-stat h2 {
+    margin-bottom: 5px;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.planner-stat small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+
+/* 04. WORKSPACE LAYOUT */
+
+.planner-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.planner-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.planner-section-heading h2 {
+    margin-bottom: 5px;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -.5px;
+}
+
+.planner-section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0;
+}
+
+.section-icon {
+    color: var(--primary);
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+}
+
+
+/* 05. CALENDAR */
+
+.calendar-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.today-button {
+    padding: 8px 12px;
+    background: transparent;
+    border: 1px solid #DDDDDD;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.today-button:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.calendar-weekdays,
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+}
+
+.calendar-weekdays {
+    margin-bottom: 10px;
+}
+
+.calendar-weekdays span {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.calendar-day {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    min-width: 0;
+    min-height: 82px;
+    padding: 10px;
+    background: #FAFAFA;
+    color: #262626;
+    border: 1px solid #EEEEEE;
+    border-radius: 9px;
+    text-align: left;
+    transition: var(--transition);
+}
+
+.calendar-day:hover {
+    border-color: var(--primary);
+}
+
+.calendar-day.outside-month {
+    color: #AAAAAA;
+    background: #FFFFFF;
+}
+
+.calendar-day.today {
+    border-color: var(--primary);
+}
+
+.calendar-day.selected {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+}
+
+.calendar-day-number {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.calendar-day-events {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.calendar-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.assignment-dot {
+    background: #D40000;
+}
+
+.exam-dot {
+    background: #7952B3;
+}
+
+.revision-dot {
+    background: #2457C5;
+}
+
+.personal-dot {
+    background: #28754E;
+}
+
+.calendar-day.selected .calendar-dot {
+    background: #FFFFFF;
+}
+
+.calendar-event-count {
+    color: inherit;
+    font-size: 9px;
+    opacity: .8;
+}
+
+.calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.calendar-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+
+/* 06. DAILY AGENDA */
+
+.agenda-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 370px;
+    overflow-y: auto;
+}
+
+.agenda-task {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px;
+    background: #F8F8F8;
+    border-radius: 10px;
+}
+
+.planner-task-checkbox {
+    width: 17px;
+    height: 17px;
+    margin-top: 2px;
+    accent-color: var(--primary);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.agenda-task-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.agenda-task-info strong {
+    display: block;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    margin-bottom: 5px;
+}
+
+.agenda-task-info small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.agenda-task.completed strong {
+    text-decoration: line-through;
+    color: #888888;
+}
+
+.agenda-edit {
+    padding: 3px;
+    background: transparent;
+    color: #888888;
+    border: none;
+}
+
+.agenda-edit:hover {
+    color: var(--primary);
+}
+
+.agenda-edit svg {
+    width: 15px;
+    height: 15px;
+}
+
+.agenda-priority {
+    display: inline-block;
+    margin-top: 7px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.priority-high {
+    color: #B80000;
+}
+
+.priority-medium {
+    color: #986411;
+}
+
+.priority-low {
+    color: #28754E;
+}
+
+
+/* 07. EMPTY STATES */
+
+.planner-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 10px;
+    text-align: center;
+}
+
+.planner-empty > svg {
+    width: 32px;
+    height: 32px;
+    color: #BBBBBB;
+    margin-bottom: 15px;
+}
+
+.planner-empty h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.planner-empty p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+
+/* 08. DAILY PROGRESS */
+
+.agenda-progress {
+    padding-top: 20px;
+    margin-top: 20px;
+    border-top: 1px solid #EEEEEE;
+}
+
+.progress-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 12px;
+}
+
+#dailyPercentage {
+    color: var(--primary);
+}
+
+.planner-progress-track {
+    height: 8px;
+    background: #EEEEEE;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#dailyProgressFill {
+    width: 0;
+    height: 100%;
+    background: var(--primary);
+    border-radius: 20px;
+    transition: width .3s ease;
+}
+
+#dailyProgressText {
+    color: var(--muted);
+    font-size: 11px;
+    margin: 12px 0 0;
+}
+
+
+/* 09. UPCOMING DEADLINES */
+
+.planner-secondary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.upcoming-task {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #EEEEEE;
+}
+
+.upcoming-task:last-child {
+    border-bottom: none;
+}
+
+.deadline-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 47px;
+    height: 51px;
+    background: var(--background);
+    color: var(--primary);
+    border-radius: 9px;
+    flex-shrink: 0;
+}
+
+.deadline-date strong {
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.deadline-date small {
+    font-size: 9px;
+    text-transform: uppercase;
+}
+
+.upcoming-task-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.upcoming-task-info strong {
+    display: block;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.upcoming-task-info small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.deadline-remaining {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.deadline-remaining.urgent {
+    color: #B80000;
+}
+
+
+/* 10. PERSONAL NOTES */
+
+.notes-card {
+    display: flex;
+    flex-direction: column;
+}
+
+#personalNotes {
+    width: 100%;
+    min-height: 180px;
+    flex: 1;
+    resize: vertical;
+    padding: 16px;
+    background: #FAF9F6;
+    color: #262626;
+    border: 1px solid #EEEEEE;
+    border-radius: 10px;
+    font-family: var(--body-font);
+    font-size: 13px;
+    line-height: 1.9;
+    outline: none;
+}
+
+#personalNotes:focus {
+    border-color: var(--primary);
+}
+
+.notes-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.notes-footer small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+
+/* 11. TASK FILTERS */
+
+.all-tasks-card {
+    margin-bottom: 24px;
+}
+
+.planner-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.planner-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 180px;
+    padding: 11px 13px;
+    background: #FFFFFF;
+    border: 1px solid #DDDDDD;
+    border-radius: 9px;
+}
+
+.planner-search:focus-within {
+    border-color: var(--primary);
+}
+
+.planner-search svg {
+    width: 17px;
+    height: 17px;
+    color: #888888;
+    flex-shrink: 0;
+}
+
+.planner-search input {
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 12px;
+}
+
+.planner-filters select {
+    width: auto;
+    max-width: 170px;
+    font-size: 11px;
+}
+
+
+/* 12. TASK TABLE */
+
+.planner-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.planner-table th {
+    padding: 13px 12px;
+    background: #F7F7F7;
+    color: #666666;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    white-space: nowrap;
+}
+
+.planner-table th:first-child {
+    border-radius: 8px 0 0 8px;
+}
+
+.planner-table th:last-child {
+    border-radius: 0 8px 8px 0;
+}
+
+.planner-table td {
+    padding: 17px 12px;
+    border-bottom: 1px solid #EEEEEE;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.planner-table tr:last-child td {
+    border-bottom: none;
+}
+
+.table-task-title {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    max-width: 250px;
+    overflow-wrap: anywhere;
+}
+
+.table-task-subject {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.table-task-description {
+    display: block;
+    max-width: 250px;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.completed-row .table-task-title {
+    text-decoration: line-through;
+    color: #888888;
+}
+
+.task-category {
+    display: inline-block;
+    padding: 6px 9px;
+    background: #F1F1F1;
+    color: #555555;
+    border-radius: 6px;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.task-priority {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.task-status {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-completed {
+    background: #E7F4EC;
+    color: #28754E;
+}
+
+.status-pending {
+    background: #F1F1F1;
+    color: #666666;
+}
+
+.status-overdue {
+    background: #FCE9E9;
+    color: #B80000;
+}
+
+.table-deadline {
+    white-space: nowrap;
+}
+
+.table-deadline small {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.task-table-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.task-action {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    background: #F7F7F7;
+    color: #666666;
+    border: none;
+    border-radius: 7px;
+}
+
+.task-action:hover {
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+.task-action.delete:hover {
+    background: #FCE9E9;
+    color: #B80000;
+}
+
+.task-action svg {
+    width: 15px;
+    height: 15px;
+}
+
+.table-summary {
+    color: var(--muted);
+    font-size: 11px;
+    margin: 18px 0 0;
+}
+
+
+/* 13. TASK FORM */
+
+#taskDialog {
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.planner-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+#taskDescription {
+    resize: vertical;
+}
+
+
+/* 14. RESPONSIVE DESIGN */
+
+@media (max-width: 1250px) {
+
+    .planner-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .planner-card {
+        padding: 20px;
+    }
+
+    .calendar-day {
+        min-height: 70px;
+        padding: 8px;
+    }
+
+}
+
+@media (max-width: 1050px) {
+
+    .planner-workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .calendar-day {
+        min-height: 80px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .planner-secondary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .planner-stats {
+        gap: 12px;
+    }
+
+    .planner-workspace {
+        gap: 16px;
+    }
+
+    .planner-banner {
+        padding: 22px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .planner-card {
+        padding: 15px;
+    }
+
+    .planner-header-actions {
+        width: 100%;
+    }
+
+    .planner-header-actions .planner-primary {
+        flex: 1;
+    }
+
+    .planner-stat h2 {
+        font-size: 27px;
+    }
+
+    .planner-section-heading h2 {
+        font-size: 16px;
+    }
+
+    .calendar-card .planner-section-heading {
+        flex-wrap: wrap;
+    }
+
+    .calendar-day {
+        min-height: 53px;
+        padding: 5px;
+        gap: 4px;
+    }
+
+    .calendar-grid,
+    .calendar-weekdays {
+        gap: 3px;
+    }
+
+    .calendar-day-number {
+        font-size: 11px;
+    }
+
+    .calendar-dot {
+        width: 5px;
+        height: 5px;
+    }
+
+    .calendar-event-count {
+        font-size: 8px;
+    }
+
+    .calendar-legend {
+        gap: 10px;
+    }
+
+    .planner-filters select {
+        flex: 1;
+        max-width: none;
+        min-width: 120px;
+    }
+
+    .planner-search {
+        flex-basis: 100%;
+    }
+
+    .planner-form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+}
+
+
+/* 15. ACCESSIBILITY */
+
+.planner-page button:focus-visible,
+.planner-page a:focus-visible,
+.planner-page input:focus-visible,
+.planner-page select:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .planner-page * {
+        transition: none !important;
+    }
+
+}
+
+/* END OF PLANNER STYLESHEET */

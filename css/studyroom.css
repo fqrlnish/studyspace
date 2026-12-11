@@ -1,0 +1,1263 @@
+/* ==========================================
+   STUDYSPACE - STUDY ROOM STYLESHEET
+   ========================================== */
+
+/* 01. GENERAL */
+
+.study-main {
+    min-width: 0;
+}
+
+.study-card {
+    min-width: 0;
+    padding: 24px;
+    background: #FFFFFF;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.study-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.study-outline-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 16px;
+    background: #FFFFFF;
+    color: var(--black);
+    border: 1px solid #DDDDDD;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.study-outline-button svg {
+    width: 16px;
+    height: 16px;
+}
+
+.study-outline-button:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+#studyAvatar {
+    width: 42px;
+    height: 42px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+
+/* 02. WELCOME BANNER */
+
+.study-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 170px;
+    padding: 30px;
+    margin-bottom: 24px;
+    background: #FFFFFF;
+    border-radius: 18px;
+    border-left: 5px solid var(--primary);
+    overflow: hidden;
+}
+
+.study-banner > div {
+    position: relative;
+    z-index: 1;
+}
+
+.study-eyebrow {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.study-banner h2 {
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 800;
+    letter-spacing: -1.3px;
+    margin-bottom: 10px;
+}
+
+.study-banner p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.study-banner-icon {
+    position: absolute;
+    right: 25px;
+    bottom: -45px;
+    width: 240px;
+    height: 240px;
+    color: var(--primary);
+    opacity: .06;
+    transform: rotate(-15deg);
+}
+
+
+/* 03. WORKSPACE LAYOUT */
+
+.study-workspace {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.1fr)
+        minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+
+/* 04. TIMER CARD */
+
+.timer-card {
+    min-width: 0;
+    padding: 28px;
+    background: #171717;
+    color: #FFFFFF;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .09);
+}
+
+.timer-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.timer-heading .study-eyebrow {
+    color: #999999;
+}
+
+.timer-heading h2 {
+    color: #FFFFFF;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -.5px;
+}
+
+
+/* 05. TIMER MODES */
+
+.timer-modes {
+    display: flex;
+    gap: 5px;
+    padding: 5px;
+    margin: 25px 0;
+    background: #252525;
+    border-radius: 10px;
+}
+
+.timer-mode {
+    flex: 1;
+    padding: 11px 5px;
+    background: transparent;
+    color: #AAAAAA;
+    border: 0;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    transition: .2s ease;
+}
+
+.timer-mode:hover {
+    color: #FFFFFF;
+}
+
+.timer-mode.active {
+    background: #414141;
+    color: #FFFFFF;
+}
+
+
+/* 06. SUBJECT SELECTOR */
+
+.timer-subject {
+    text-align: center;
+}
+
+.timer-subject label {
+    display: block;
+    margin-bottom: 8px;
+    color: #AAAAAA;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+}
+
+.timer-subject select {
+    width: 100%;
+    max-width: 320px;
+    padding: 11px 14px;
+    background: #252525;
+    color: #FFFFFF;
+    border: 1px solid #414141;
+    border-radius: 9px;
+    font-size: 12px;
+    text-align: center;
+    outline: none;
+}
+
+.timer-subject select:focus {
+    border-color: var(--primary);
+}
+
+.timer-subject select:disabled {
+    opacity: .65;
+}
+
+
+/* 07. CIRCULAR TIMER */
+
+.timer-circle {
+    position: relative;
+    width: min(100%, 300px);
+    aspect-ratio: 1;
+    margin: 24px auto;
+}
+
+.timer-circle svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.timer-ring-background {
+    fill: none;
+    stroke: #303030;
+    stroke-width: 5;
+}
+
+.timer-ring-progress {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 5;
+    stroke-linecap: round;
+    transition: stroke-dashoffset .3s linear;
+}
+
+.timer-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#timerDisplay {
+    color: #FFFFFF;
+    font-family: var(--heading-font);
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 800;
+    letter-spacing: -3px;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+#timerStatus {
+    margin-top: 10px;
+    color: #AAAAAA;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+
+/* 08. TIMER CONTROLS */
+
+.timer-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.timer-icon-button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background: #252525;
+    color: #FFFFFF;
+    border: 1px solid #414141;
+    border-radius: 10px;
+    flex-shrink: 0;
+    transition: .2s ease;
+}
+
+.timer-icon-button:hover {
+    background: #414141;
+}
+
+.timer-icon-button svg {
+    width: 18px;
+    height: 18px;
+}
+
+.timer-start-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    min-width: 155px;
+    padding: 15px 20px;
+    background: var(--primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.timer-start-button:hover {
+    background: var(--primary-hover);
+}
+
+.timer-start-button svg {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* 09. DURATION PRESETS */
+
+.timer-presets {
+    padding-top: 22px;
+    margin-top: 26px;
+    border-top: 1px solid #333333;
+}
+
+.timer-presets > span {
+    display: block;
+    margin-bottom: 12px;
+    color: #AAAAAA;
+    font-size: 11px;
+}
+
+.preset-options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.preset-options button {
+    padding: 10px 5px;
+    background: #252525;
+    color: #BBBBBB;
+    border: 1px solid #333333;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.preset-options button.active {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-color: var(--primary);
+}
+
+.preset-options button:hover {
+    color: #FFFFFF;
+}
+
+.timer-quote {
+    margin: 25px 0 0;
+    color: #888888;
+    font-size: 11px;
+    font-style: italic;
+    text-align: center;
+}
+
+
+/* 10. SECTION HEADINGS */
+
+.study-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.study-section-heading h2 {
+    margin-bottom: 5px;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -.5px;
+}
+
+.study-section-heading h2 span {
+    color: var(--primary);
+}
+
+.study-section-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* 11. SPOTIFY MUSIC CORNER */
+
+.music-eyebrow {
+    display: block;
+    margin-bottom: 9px;
+    color: #167545;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.spotify-symbol {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+}
+
+.spotify-symbol svg {
+    width: 100%;
+    height: 100%;
+}
+
+.playlist-section-label {
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.playlist-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+
+/* 12. CURATED PLAYLIST CARDS */
+
+.playlist-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 12px;
+    background: #171717;
+    color: #FFFFFF;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    text-align: left;
+    transition: .2s ease;
+}
+
+.playlist-card:hover {
+    transform: translateY(-3px);
+    background: #252525;
+}
+
+.playlist-card.selected {
+    border-color: #1DB954;
+}
+
+
+/* CUSTOM PLAYLIST COVER IMAGES */
+
+.playlist-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    overflow: hidden;
+
+    background-color: #333333;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    transition: transform .3s ease;
+}
+
+
+/* Playlist 1 - homework vibes */
+
+.playlist-art.lofi {
+    background-image: url("../image/playlist1.jpg");
+}
+
+
+/* Playlist 2 - Chill Study Mix */
+
+.playlist-art.deep {
+    background-image: url("../image/playlist2.jpg");
+}
+
+
+/* Playlist 3 - Night Study Mix */
+
+.playlist-art.jazz {
+    background-image: url("../image/playlist3.jpg");
+}
+
+
+/* Playlist 4 - study mode */
+
+.playlist-art.piano{
+    background-image: url("../image/playlist4.jpg");
+}
+
+
+/* Hide original playlist artwork icons */
+
+.playlist-art svg,
+.playlist-art i {
+    display: none;
+}
+
+
+/* Playlist image hover effect */
+
+.playlist-card:hover .playlist-art {
+    transform: scale(1.03);
+}
+
+
+/* Playlist information */
+
+.playlist-card strong {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.playlist-card small {
+    color: #AAAAAA;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.playlist-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.playlist-card-footer > span:first-child {
+    color: #1DB954;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.playlist-play-icon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    background: #1DB954;
+    color: #171717;
+    border-radius: 50%;
+}
+
+.playlist-play-icon svg {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+}
+
+
+/* 13. SPOTIFY PLAYER */
+
+.spotify-player-section {
+    padding-top: 20px;
+    margin-top: 20px;
+    border-top: 1px solid #EEEEEE;
+}
+
+.now-playing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.now-playing-header span {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.now-playing-header strong {
+    display: block;
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+.now-playing-header a {
+    color: #167545;
+}
+
+.now-playing-header svg {
+    width: 18px;
+    height: 18px;
+}
+
+#spotifyPlayer {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 12px;
+}
+
+.spotify-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 125px;
+    padding: 20px;
+    background: var(--background);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.spotify-placeholder svg {
+    width: 28px;
+    height: 28px;
+    color: #AAAAAA;
+    margin-bottom: 12px;
+}
+
+.spotify-placeholder p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+/* 14. PERSONAL PLAYLIST COLLECTION */
+
+.personal-playlist-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 24px 0 14px;
+}
+
+.personal-playlist-heading h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.personal-playlist-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.add-playlist-button {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    background: var(--background);
+    color: var(--black);
+    border: 0;
+    border-radius: 8px;
+}
+
+.add-playlist-button:hover {
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+.add-playlist-button svg {
+    width: 18px;
+    height: 18px;
+}
+
+.personal-playlists {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.personal-playlist-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: #F7F7F7;
+    border: 1px solid transparent;
+    border-radius: 10px;
+}
+
+.personal-playlist-row.selected {
+    border-color: #1DB954;
+}
+
+.personal-playlist-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    background: #171717;
+    color: #1DB954;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.personal-playlist-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.personal-playlist-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.personal-playlist-info strong {
+    display: block;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.personal-playlist-info small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.personal-playlist-play,
+.personal-playlist-delete {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.personal-playlist-play {
+    background: #1DB954;
+    color: #171717;
+}
+
+.personal-playlist-delete {
+    background: transparent;
+    color: #888888;
+}
+
+.personal-playlist-delete:hover {
+    color: #D40000;
+    background: #FCE5E5;
+}
+
+.personal-playlist-play svg,
+.personal-playlist-delete svg {
+    width: 15px;
+    height: 15px;
+}
+
+.playlist-empty-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    padding: 20px;
+    background: transparent;
+    border: 1px dashed #CCCCCC;
+    border-radius: 12px;
+    transition: var(--transition);
+}
+
+.playlist-empty-button:hover {
+    border-color: var(--primary);
+    background: var(--background);
+}
+
+.playlist-empty-button svg {
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+.playlist-empty-button strong {
+    font-size: 12px;
+}
+
+.playlist-empty-button small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.spotify-note {
+    margin: 15px 0 0;
+    color: #888888;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+
+/* 15. STUDY STATISTICS */
+
+.study-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.study-stat-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 16px;
+    background: var(--background);
+    color: var(--primary);
+    border-radius: 10px;
+}
+
+.study-stat-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.study-stat p {
+    margin-bottom: 6px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.study-stat h2 {
+    margin-bottom: 6px;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.study-stat small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+
+/* 16. DAILY STUDY GOAL */
+
+.daily-goal-card {
+    margin-bottom: 24px;
+}
+
+#studyGoalPercentage {
+    color: var(--primary);
+    font-family: var(--heading-font);
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.study-goal-track {
+    height: 10px;
+    background: #EEEEEE;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#studyGoalFill {
+    width: 0;
+    height: 100%;
+    background: var(--primary);
+    border-radius: 20px;
+    transition: width .4s ease;
+}
+
+.goal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.goal-footer a {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.goal-footer svg {
+    width: 13px;
+    height: 13px;
+}
+
+
+/* 17. SESSION HISTORY */
+
+.session-history-card {
+    margin-bottom: 24px;
+}
+
+#historyFilter {
+    width: 145px;
+    font-size: 12px;
+}
+
+.session-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid #EEEEEE;
+}
+
+.session-row:last-child {
+    border-bottom: none;
+}
+
+.session-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    background: var(--background);
+    color: var(--primary);
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.session-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.session-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.session-info strong {
+    display: block;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.session-info small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.session-duration {
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.session-delete {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    color: #AAAAAA;
+    border: 0;
+    border-radius: 8px;
+}
+
+.session-delete:hover {
+    background: #FCE5E5;
+    color: #D40000;
+}
+
+.session-delete svg {
+    width: 16px;
+    height: 16px;
+}
+
+.session-empty {
+    padding: 35px 15px;
+    text-align: center;
+}
+
+.session-empty > svg {
+    width: 35px;
+    height: 35px;
+    color: #BBBBBB;
+    margin-bottom: 15px;
+}
+
+.session-empty h3 {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.session-empty p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* 18. DIALOGS */
+
+#timerSettingsDialog,
+#playlistDialog {
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.timer-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 18px 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.timer-checkbox input {
+    accent-color: var(--primary);
+}
+
+.playlist-instructions {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+    margin: 15px 0;
+    background: var(--background);
+    border-radius: 10px;
+}
+
+.playlist-instructions svg {
+    width: 18px;
+    height: 18px;
+    color: var(--muted);
+    flex-shrink: 0;
+}
+
+.playlist-instructions p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* 19. DISTRACTION-FREE MODE */
+
+body.focus-mode {
+    overflow: hidden;
+}
+
+.timer-card.expanded {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    border-radius: 0;
+    overflow-y: auto;
+}
+
+.timer-card.expanded .timer-heading {
+    width: 100%;
+    max-width: 650px;
+}
+
+.timer-card.expanded .timer-modes {
+    width: 100%;
+    max-width: 450px;
+}
+
+.timer-card.expanded .timer-subject {
+    width: 100%;
+}
+
+.timer-card.expanded .timer-circle {
+    width: min(42vh, 420px);
+    flex-shrink: 0;
+}
+
+.timer-card.expanded #timerDisplay {
+    font-size: clamp(40px, 8vw, 90px);
+}
+
+.timer-card.expanded .timer-presets {
+    width: 100%;
+    max-width: 400px;
+}
+
+.timer-card.expanded .timer-quote {
+    font-size: 13px;
+}
+
+
+/* 20. RESPONSIVE DESIGN */
+
+@media (max-width: 1200px) {
+
+    .study-workspace {
+        gap: 18px;
+    }
+
+    .timer-card,
+    .study-card {
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 1050px) {
+
+    .study-workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .timer-circle {
+        width: 300px;
+        max-width: 100%;
+    }
+
+    .playlist-grid {
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .study-banner {
+        padding: 22px;
+    }
+
+    .study-stats {
+        gap: 12px;
+    }
+
+    .study-stat h2 {
+        font-size: 24px;
+    }
+
+    .study-header-actions {
+        gap: 8px;
+    }
+
+    .playlist-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .study-header-actions {
+        width: 100%;
+    }
+
+    .study-outline-button {
+        flex: 1;
+    }
+
+    .timer-card,
+    .study-card {
+        padding: 16px;
+    }
+
+    .study-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .study-stats > :last-child {
+        grid-column: 1 / -1;
+    }
+
+    .timer-start-button {
+        min-width: 135px;
+    }
+
+    .timer-circle {
+        width: 260px;
+    }
+
+    .timer-heading h2 {
+        font-size: 16px;
+    }
+
+    .study-section-heading h2 {
+        font-size: 17px;
+    }
+
+    #historyFilter {
+        width: 110px;
+        padding: 9px;
+    }
+
+    .session-row {
+        gap: 8px;
+    }
+
+    .session-info strong {
+        font-size: 12px;
+    }
+
+    .timer-card.expanded {
+        justify-content: flex-start;
+    }
+
+}
+
+
+/* 21. ACCESSIBILITY */
+
+.study-room-page button:focus-visible,
+.study-room-page a:focus-visible,
+.study-room-page select:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .study-room-page * {
+        transition: none !important;
+    }
+
+}
+
+/* END OF STUDY ROOM STYLESHEET */

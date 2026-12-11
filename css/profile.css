@@ -1,0 +1,1063 @@
+/* ==========================================
+   STUDYSPACE - PROFILE STYLESHEET
+   ========================================== */
+
+
+/* 01. PAGE */
+
+.profile-page {
+    min-height: 100vh;
+    background: var(--background);
+}
+
+
+/* 02. SIDEBAR */
+
+.profile-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+
+    width: 250px;
+    padding: 30px 20px;
+
+    background: #171717;
+    color: #FFFFFF;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.sidebar-logo {
+    display: block;
+
+    padding: 0 10px;
+    margin-bottom: 45px;
+
+    font-family: var(--heading-font);
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -1.8px;
+
+    color: #FFFFFF;
+}
+
+.sidebar-logo:hover {
+    color: #FFFFFF;
+}
+
+.sidebar-logo span {
+    color: #FF4040;
+}
+
+/* Navigation headings */
+
+.profile-sidebar .nav-label {
+    display: block;
+
+    padding: 0 12px;
+    margin: 0 0 13px;
+
+    color: #929292;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    line-height: 1.6;
+
+    flex-shrink: 0;
+}
+
+/* Navigation links */
+
+.profile-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    flex-shrink: 0;
+}
+
+.profile-navigation a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 11px 14px;
+
+    color: #BDBDBD;
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    transition: var(--transition);
+}
+
+.profile-navigation a svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.profile-navigation a:hover {
+    background: #292929;
+    color: #FFFFFF;
+}
+
+.profile-navigation a.active {
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+/* Preferences section */
+
+.profile-navigation .preferences-label {
+    margin: 20px 0 4px;
+}
+
+/* Account section */
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 24px;
+    flex-shrink: 0;
+}
+
+.sidebar-student {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 15px 0;
+
+    border-top: 1px solid #383838;
+}
+
+.small-avatar {
+    width: 40px;
+    height: 40px;
+
+    display: grid;
+    place-items: center;
+
+    background: #EEEEEE;
+    color: #171717;
+
+    border-radius: 50%;
+
+    font-size: 17px;
+    font-weight: 700;
+
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.small-avatar img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+.sidebar-student strong {
+    display: block;
+
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.sidebar-student small {
+    display: block;
+
+    color: #AAAAAA;
+    font-size: 10px;
+}
+
+.logout-button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 12px;
+
+    background: transparent;
+    color: #AAAAAA;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 12px;
+}
+
+.logout-button:hover {
+    background: #292929;
+    color: #FFFFFF;
+}
+
+.logout-button svg {
+    width: 17px;
+}
+
+
+/* 03. MAIN CONTENT */
+
+.profile-main {
+    margin-left: 250px;
+    padding: 32px;
+
+    max-width: 1600px;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    margin-bottom: 28px;
+}
+
+.header-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.profile-header h1 {
+    margin-bottom: 5px;
+
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.profile-header p {
+    margin: 0;
+
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.edit-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 13px 20px;
+
+    background: var(--primary);
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    transition: var(--transition);
+}
+
+.edit-button:hover {
+    background: var(--primary-hover);
+}
+
+.edit-button svg {
+    width: 16px;
+}
+
+/* 04. PROFILE HERO */
+
+.profile-hero {
+    margin-bottom: 24px;
+
+    background: #FFFFFF;
+
+    border-radius: 18px;
+    overflow: hidden;
+
+    box-shadow: var(--shadow);
+}
+
+
+/* 05. COVER PHOTO */
+
+.profile-cover {
+    position: relative;
+
+    width: 100%;
+    height: 300px;
+
+    background: #292929;
+    overflow: hidden;
+}
+
+.cover-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+.cover-upload {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 15px;
+
+    background: rgba(0, 0, 0, 0.6);
+    color: #FFFFFF;
+
+    backdrop-filter: blur(8px);
+
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+.cover-upload:hover {
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.cover-upload svg {
+    width: 16px;
+    height: 16px;
+}
+
+
+/* ACCESSIBLE FILE INPUT */
+
+.photo-input {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    opacity: 0;
+    overflow: hidden;
+}
+
+.cover-upload:focus-within,
+.avatar-upload:focus-within {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+
+
+/* 06. PROFILE AVATAR */
+
+.profile-details {
+    position: relative;
+
+    padding: 0 32px 30px;
+}
+
+.avatar-wrapper {
+    position: relative;
+
+    width: 130px;
+
+    margin-top: -65px;
+    margin-bottom: 18px;
+}
+
+.profile-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 130px;
+    height: 130px;
+
+    background: #EEEEEE;
+    color: #171717;
+
+    border: 5px solid #FFFFFF;
+    border-radius: 50%;
+
+    overflow: hidden;
+
+    font-size: 40px;
+    font-weight: 800;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.profile-avatar img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 50%;
+}
+
+.avatar-upload {
+    position: absolute;
+    right: 0;
+    bottom: 3px;
+
+    display: grid;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+
+    background: #171717;
+    color: #FFFFFF;
+
+    border: 3px solid #FFFFFF;
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+.avatar-upload:hover {
+    background: var(--primary);
+}
+
+.avatar-upload svg {
+    width: 15px;
+    height: 15px;
+}
+
+
+/* 07. PROFILE INFORMATION */
+
+.profile-details h2 {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+
+    overflow-wrap: anywhere;
+}
+
+#displayUsername {
+    margin-bottom: 15px;
+
+    color: var(--muted);
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+}
+
+.profile-bio {
+    max-width: 650px;
+
+    color: #555555;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.profile-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    padding-top: 18px;
+    margin-top: 20px;
+
+    border-top: 1px solid #EEEEEE;
+}
+
+.profile-meta > span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--muted);
+    font-size: 12px;
+
+    overflow-wrap: anywhere;
+}
+
+.profile-meta svg {
+    width: 16px;
+    height: 16px;
+
+    flex-shrink: 0;
+}
+
+
+/* 08. PROFILE STATISTICS */
+
+.profile-stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+
+    margin-bottom: 24px;
+}
+
+.profile-card {
+    min-width: 0;
+    padding: 24px;
+
+    background: #FFFFFF;
+
+    border-radius: 16px;
+
+    box-shadow: var(--shadow);
+}
+
+.card-icon {
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    margin-bottom: 15px;
+
+    background: #F7F5F0;
+    color: var(--primary);
+
+    border-radius: 10px;
+}
+
+.card-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.profile-card > p {
+    margin-bottom: 8px;
+
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.profile-stats h2 {
+    margin-bottom: 5px;
+
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.profile-card small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.stat-unit {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.profile-stats .member-date {
+    font-size: 23px;
+    letter-spacing: -0.5px;
+}
+
+
+/* 09. PERSONAL CARDS */
+
+.personal-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 15px;
+}
+
+.section-heading .card-icon {
+    margin: 0;
+}
+
+.section-heading h2 {
+    margin: 0;
+
+    font-size: 17px;
+    font-weight: 700;
+}
+
+
+/* 10. MUSIC */
+
+.music-preview {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-top: 20px;
+    padding: 18px;
+
+    background: #171717;
+    color: #FFFFFF;
+
+    border-radius: 12px;
+}
+
+.music-preview > svg {
+    width: 30px;
+    height: 30px;
+
+    color: #FFFFFF;
+
+    flex-shrink: 0;
+}
+
+.music-preview strong {
+    display: block;
+
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.music-preview small {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #BBBBBB;
+}
+
+.playlist-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: 15px;
+    padding: 12px 15px;
+
+    border: 1px solid var(--grey);
+    border-radius: 10px;
+
+    color: var(--black);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+.playlist-button:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.playlist-button svg {
+    width: 15px;
+}
+
+
+/* 11. THEME OPTIONS */
+
+.theme-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin: 25px 0 15px;
+}
+
+.theme-swatch {
+    width: 38px;
+    height: 38px;
+
+    background: var(--swatch);
+
+    border: 3px solid #FFFFFF;
+    border-radius: 50%;
+
+    outline: 1px solid #DDDDDD;
+
+    transition: var(--transition);
+}
+
+.theme-swatch:hover {
+    transform: scale(1.08);
+}
+
+.theme-swatch.selected {
+    outline: 2px solid var(--swatch);
+}
+
+
+/* 12. EDIT PROFILE DIALOG */
+
+.edit-dialog {
+    width: min(600px, 92vw);
+    max-height: 90vh;
+
+    margin: auto;
+    padding: 30px;
+
+    background: #FFFFFF;
+    color: var(--black);
+
+    border: none;
+    border-radius: 20px;
+
+    overflow-y: auto;
+}
+
+.edit-dialog::backdrop {
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(3px);
+}
+
+.dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.dialog-header h2 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.dialog-header p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.close-button {
+    display: grid;
+    place-items: center;
+
+    width: 35px;
+    height: 35px;
+
+    background: var(--background);
+
+    border: none;
+    border-radius: 8px;
+
+    flex-shrink: 0;
+}
+
+.close-button svg {
+    width: 18px;
+}
+
+.edit-dialog .form-group {
+    margin-bottom: 18px;
+}
+
+.edit-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 15px;
+}
+
+.edit-dialog textarea {
+    resize: vertical;
+}
+
+.edit-dialog input[readonly] {
+    background: #F4F4F4;
+    color: var(--muted);
+}
+
+.edit-dialog .primary-button svg {
+    width: 18px;
+}
+
+
+/* 13. PHOTO SETTINGS */
+
+.photo-settings {
+    padding: 18px;
+    margin-bottom: 20px;
+
+    background: var(--background);
+
+    border-radius: 12px;
+}
+
+.photo-settings h3 {
+    margin-bottom: 12px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.photo-reset-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 10px 0;
+
+    background: transparent;
+    color: var(--muted);
+
+    border: none;
+
+    text-align: left;
+    font-size: 12px;
+}
+
+.photo-reset-button:hover {
+    color: var(--primary);
+}
+
+.photo-reset-button svg {
+    width: 16px;
+    height: 16px;
+}
+
+
+/* 14. FOOTER */
+
+.profile-footer {
+    margin-top: 30px;
+    padding-top: 25px;
+
+    border-top: 1px solid var(--grey);
+
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+/* 15. TOAST */
+
+.profile-toast {
+    position: fixed;
+
+    bottom: 25px;
+    right: 25px;
+
+    max-width: calc(100vw - 50px);
+
+    padding: 15px 22px;
+
+    background: #171717;
+    color: #FFFFFF;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+
+    opacity: 0;
+    transform: translateY(15px);
+
+    pointer-events: none;
+
+    transition: var(--transition);
+
+    z-index: 200;
+}
+
+.profile-toast.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* 16. MOBILE NAVIGATION */
+
+.menu-button {
+    display: none;
+
+    background: transparent;
+    border: none;
+}
+
+.sidebar-overlay {
+    display: none;
+}
+
+
+/* 17. TABLET RESPONSIVENESS */
+
+@media (max-width: 1100px) {
+
+    .profile-main {
+        padding: 24px;
+    }
+
+    .profile-stats {
+        gap: 12px;
+    }
+
+    .profile-card {
+        padding: 18px;
+    }
+
+    .profile-stats h2 {
+        font-size: 26px;
+    }
+
+    .profile-cover {
+        height: 260px;
+    }
+
+}
+
+
+/* 18. MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    .profile-sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+    }
+
+    .profile-sidebar.open {
+        transform: translateX(0);
+    }
+
+    .sidebar-overlay.visible {
+        display: block;
+
+        position: fixed;
+        inset: 0;
+
+        background: rgba(0,0,0,0.5);
+
+        z-index: 99;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .profile-main {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .profile-header h1 {
+        font-size: 24px;
+    }
+
+    .profile-cover {
+        height: 210px;
+    }
+
+    .profile-details {
+        padding: 0 20px 24px;
+    }
+
+    .avatar-wrapper {
+        width: 110px;
+        margin-top: -55px;
+    }
+
+    .profile-avatar {
+        width: 110px;
+        height: 110px;
+    }
+
+    .profile-stats {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .profile-stats article:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .personal-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* 19. SMALL MOBILE SCREENS */
+
+@media (max-width: 480px) {
+
+    .profile-main {
+        padding: 15px;
+    }
+
+    .profile-header {
+        flex-wrap: wrap;
+    }
+
+    .edit-button {
+        width: 100%;
+    }
+
+    .edit-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .edit-dialog {
+        padding: 20px;
+    }
+
+    .cover-upload {
+        top: 12px;
+        right: 12px;
+
+        font-size: 10px;
+    }
+
+    .profile-cover {
+        height: 180px;
+    }
+
+    .profile-meta {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .profile-details h2 {
+        font-size: 23px;
+    }
+
+}
+
+
+/* END OF PROFILE STYLESHEET */

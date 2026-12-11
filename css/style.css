@@ -1,0 +1,296 @@
+/* ==========================================
+   STUDYSPACE - GLOBAL STYLESHEET
+   ========================================== */
+
+
+/* 01. DESIGN VARIABLES */
+
+:root {
+
+    /* Brand Colours */
+    --primary: #D40000;
+    --primary-hover: #B80000;
+    --black: #171717;
+    --white: #FFFFFF;
+    --background: #F7F5F0;
+    --grey: #D9D9D9;
+    --muted: #666666;
+    --yellow: #FFD21F;
+
+    /* Status Colours */
+    --success: #167545;
+    --error: #D40000;
+
+    /* Typography */
+    --heading-font: 'Plus Jakarta Sans', sans-serif;
+    --body-font: 'Inter', sans-serif;
+
+    /* Border Radius */
+    --radius-small: 10px;
+    --radius-medium: 16px;
+    --radius-large: 24px;
+
+    /* Shadows */
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+
+    /* Transitions */
+    --transition: 0.2s ease;
+
+    /* Layout */
+    --sidebar-width: 250px;
+}
+
+
+/* 02. GLOBAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--body-font);
+    background: var(--background);
+    color: var(--black);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--heading-font);
+    font-weight: 700;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* 03. ACCESSIBILITY */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 4px;
+}
+
+
+/* 04. UTILITY CLASSES */
+
+.hidden {
+    display: none !important;
+}
+
+.text-primary-red {
+    color: var(--primary);
+}
+
+.text-muted-grey {
+    color: var(--muted);
+}
+
+
+/* 05. PRIMARY BUTTON */
+
+.primary-button {
+    width: 100%;
+    min-height: 50px;
+    padding: 14px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: var(--primary);
+    color: var(--white);
+
+    border: none;
+    border-radius: var(--radius-small);
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+.primary-button:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.primary-button:active {
+    transform: translateY(0);
+}
+
+
+/* 06. SECONDARY BUTTON */
+
+.secondary-button {
+    padding: 12px 20px;
+
+    background: var(--white);
+    color: var(--black);
+
+    border: 1px solid var(--grey);
+    border-radius: var(--radius-small);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+.secondary-button:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+
+/* 07. FORM COMPONENTS */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ss-input {
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 15px;
+
+    background: var(--white);
+    color: var(--black);
+
+    border: 1px solid var(--grey);
+    border-radius: var(--radius-small);
+
+    font-size: 13px;
+    outline: none;
+
+    transition: var(--transition);
+}
+
+.ss-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(212, 0, 0, 0.08);
+}
+
+.ss-input::placeholder {
+    color: #757575;
+}
+
+
+/* 08. REUSABLE CARDS */
+
+.ss-card {
+    background: var(--white);
+
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: var(--radius-medium);
+
+    padding: 24px;
+    box-shadow: var(--shadow);
+}
+
+
+/* 09. FORM MESSAGES */
+
+.form-message {
+    font-size: 12px;
+    margin-bottom: 15px;
+    min-height: 18px;
+}
+
+.form-message.error {
+    color: var(--error);
+}
+
+.form-message.success {
+    color: var(--success);
+}
+
+
+/* 10. GLOBAL RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .ss-card {
+        padding: 18px;
+    }
+
+}
+
+
+/* 11. REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+/* ==========================================
+   12. SMOOTH THEME TRANSITIONS
+   ========================================== */
+
+.profile-navigation a,
+.sidebar-nav a,
+.primary-button,
+.secondary-button,
+.edit-button,
+.card-icon,
+.theme-swatch,
+.ss-input {
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.2s ease;
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        transition: none !important;
+        animation: none !important;
+
+    }
+
+}
